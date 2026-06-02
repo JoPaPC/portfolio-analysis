@@ -1,4 +1,3 @@
-[factor-portfolio-analysis-public.html](https://github.com/user-attachments/files/28529698/factor-portfolio-analysis-public.html)
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
