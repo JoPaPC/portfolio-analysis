@@ -55,6 +55,9 @@ table.ctable tr.grp-tdf td:first-child:not([colspan]),table.rtable tr.grp-tdf td
 .hd-card.gcard-single .hd-head{background:#5b4636}
 .hd-card.gcard-k401 .hd-head{background:#c2410c}
 .hd-card.gcard-tdf .hd-head{background:#8a6410}
+
+.s2bbtn{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.04em;text-transform:uppercase;padding:.28rem .65rem;border:1px solid var(--rule2);background:var(--paper2);color:var(--ink3);cursor:pointer;border-radius:2px;transition:background .15s,color .15s}
+.s2bbtn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
 </style>
 
 <script>
@@ -452,13 +455,13 @@ table.ctable tr.grp-tdf td:first-child:not([colspan]),table.rtable tr.grp-tdf td
   <div class="rrow"><span class="rl" style="color:var(--ink)">Deep-Factor Roth (13-fund Dual): standalone Roth optimal<span>13 funds · DFA/Avantis blend · deeper SCV (AVUV+DFSV 18%) · uses TLH alternates freely</span></span><div class="rt"><div class="rb" style="width:88%;background:#1598b5"><span class="rbl">7.36g → −0.27ER</span></div></div><span class="rv" style="color:var(--ink)">7.09% · $775K</span></div>
   <div class="rrow"><span class="rl" style="font-weight:500;color:var(--ink)">Avantis/DFA Roth (64/28/8) (Roth)<span>DFAT replaces DFSV+AVUV · 7.08% gross</span></span><div class="rt"><div class="rb" style="width:84%;background:#3fbdd6"><span class="rbl">6.63g → −0.25ER</span></div></div><span class="rv" style="color:var(--ink)">6.38% · $593K</span></div>
   <div class="rcat-h">— Other taxable sleeves (harvest-optimized) —</div>
-  <div class="rrow"><span class="rl" style="color:var(--ink)">Avantis Value Taxable (64/28/8)<span>+AVUV: 6.10g − 0.17ER − 0.25WF + 1.05TLH − 0.01div</span></span><div class="rt"><div class="rb" style="width:82%;background:#7c3aed"><span class="rbl">6.10g → fees → +1.05 TLH</span></div></div><span class="rv" style="color:var(--ink)">5.92% · $499K <span class="badge bg">+$89K</span></span></div>
+  <div class="rrow"><span class="rl" style="color:var(--ink)">Avantis Value Taxable (64/28/8)<span>+AVUV: 6.10g − 0.17ER − 0.25WF + 1.05TLH − 0.01div</span></span><div class="rt"><div class="rb" style="width:82%;background:#7c3aed"><span class="rbl">6.10g → fees → +1.05 TLH</span></div></div><span class="rv" style="color:var(--ink)">5.92% · $499K</span></div>
   <div class="rcat-h">— Variants —</div>
-  <div class="rrow"><span class="rl">Concentrated SCV (rejected) <span class="badge br">reject</span><span>40% SCV (DFAT+AVUV) · σ 26%</span></span><div class="rt"><div class="rb" style="width:86%;background:#b91c1c"><span class="rbl">6.31g → −0.24ER</span></div></div><span class="rv" style="color:var(--ink)">6.92% · $726K</span></div>
-  <div class="rrow"><span class="rl">Two-Fund Deep Value <span class="badge ba">option</span><span>60% DFUV + 40% AVDV · no EM</span></span><div class="rt"><div class="rb" style="width:85%;background:#d6452a"><span class="rbl">7.10g → −0.27ER</span></div></div><span class="rv">6.83% · $703K</span></div>
-  <div class="rrow"><span class="rl">Deep-Factor + Momentum <span class="badge ba">marginal</span><span>95% optimized Roth sleeve + 5% QMOM momentum</span></span><div class="rt"><div class="rb" style="width:85%;background:#e07a5f"><span class="rbl">7.04g → −0.25ER</span></div></div><span class="rv">6.79% · $692K</span></div>
-  <div class="rrow"><span class="rl" style="color:var(--ink)">Avantis-Only Factor (5-fund) <span class="badge bg">alternative</span><span>5-fund DFA-avoidant · VTI+VXUS+AVUV+AVDV+AVES</span></span><div class="rt"><div class="rb" style="width:82%;background:#f0a58f"><span class="rbl">6.79g → −0.20ER</span></div></div><span class="rv" style="color:var(--ink)">6.59% · $642K</span></div>
-  <div class="rrow"><span class="rl warn">Larry 30/70 (rejected) <span class="badge br">reject</span><span>30% AVUV + 70% BND · vol 8%, wrong horizon</span></span><div class="rt"><div class="rb" style="width:66%;background:#bcccf9"><span class="rbl">5.61g → −0.10ER</span></div></div><span class="rv" style="color:var(--ink)">5.51% · $427K</span></div>
+  <div class="rrow"><span class="rl">Concentrated SCV (rejected)<span>40% SCV (DFAT+AVUV) · σ 26%</span></span><div class="rt"><div class="rb" style="width:86%;background:#b91c1c"><span class="rbl">6.31g → −0.24ER</span></div></div><span class="rv" style="color:var(--ink)">6.92% · $726K</span></div>
+  <div class="rrow"><span class="rl">Two-Fund Deep Value<span>60% DFUV + 40% AVDV · no EM</span></span><div class="rt"><div class="rb" style="width:85%;background:#d6452a"><span class="rbl">7.10g → −0.27ER</span></div></div><span class="rv">6.83% · $703K</span></div>
+  <div class="rrow"><span class="rl">Deep-Factor + Momentum<span>95% optimized Roth sleeve + 5% QMOM momentum</span></span><div class="rt"><div class="rb" style="width:85%;background:#e07a5f"><span class="rbl">7.04g → −0.25ER</span></div></div><span class="rv">6.79% · $692K</span></div>
+  <div class="rrow"><span class="rl" style="color:var(--ink)">Avantis-Only Factor (5-fund)<span>5-fund DFA-avoidant · VTI+VXUS+AVUV+AVDV+AVES</span></span><div class="rt"><div class="rb" style="width:82%;background:#f0a58f"><span class="rbl">6.79g → −0.20ER</span></div></div><span class="rv" style="color:var(--ink)">6.59% · $642K</span></div>
+  <div class="rrow"><span class="rl warn">Larry 30/70 (rejected)<span>30% AVUV + 70% BND · vol 8%, wrong horizon</span></span><div class="rt"><div class="rb" style="width:66%;background:#bcccf9"><span class="rbl">5.61g → −0.10ER</span></div></div><span class="rv" style="color:var(--ink)">5.51% · $427K</span></div>
   <div class="rcat-h">— Multi-ETF comparators —</div>
   <div class="rrow"><span class="rl">Merriman Ultimate (10-fund)<span>Equal slices across factor/geo · ER ~0.18%</span></span><div class="rt"><div class="rb" style="width:75%;background:#1e40af"><span class="rbl">6.40g → −0.18ER</span></div></div><span class="rv">6.22% · $559K</span></div>
   <div class="rrow"><span class="rl">Swedroe 5-Fund<span>VTI+VXUS base + AVUV+AVDV+AVES tilt</span></span><div class="rt"><div class="rb" style="width:72%;background:#3b5bdb"><span class="rbl">6.17g → −0.15ER</span></div></div><span class="rv">6.02% · $518K</span></div>
@@ -470,9 +473,9 @@ table.ctable tr.grp-tdf td:first-child:not([colspan]),table.rtable tr.grp-tdf td
   <div class="rrow"><span class="rl">DFAW (world equity)<span>Mild DFA global tilt · 0.25% ER</span></span><div class="rt"><div class="rb" style="width:68%;background:#7a6453"><span class="rbl">5.90g → −0.25ER</span></div></div><span class="rv">5.65% · $451K</span></div>
   <div class="rrow"><span class="rl">VT (total world)<span>Pure market cap · 0.07% ER</span></span><div class="rt"><div class="rb" style="width:60%;background:#9a8574"><span class="rbl" style="color:#fff">5.10g → −0.07ER</span></div></div><span class="rv">5.03% · $356K</span></div>
   <div class="rcat-h">— 401k mutual-fund-only —</div>
-  <div class="rrow"><span class="rl" style="color:var(--ink)">401k-A Clean Factor <span class="badge bg">recommended</span><span>50/30/20 · FSKAX 35+DFSTX 10+FSMDX 5+FSPSX 30+FPADX 20</span></span><div class="rt"><div class="rb" style="width:71%;background:#c2410c"><span class="rbl">5.97g → −0.05ER</span></div></div><span class="rv" style="color:var(--ink)">5.91% · $497K</span></div>
-  <div class="rrow"><span class="rl">401k-B Mini Deep-Factor <span class="badge ba">marginal</span><span>50/30/20 · 9 funds · uses high-ER actives PEQSX/APHKX/FKEMX</span></span><div class="rt"><div class="rb" style="width:74%;background:#ea7317"><span class="rbl">6.22g → −0.28ER</span></div></div><span class="rv">5.94% · $503K</span></div>
-  <div class="rrow"><span class="rl">401k-C Pure 3-Fund <span class="badge bg">simplest</span><span>50/30/20 · FSKAX 50+FSPSX 30+FPADX 20 · 0.03% ER</span></span><div class="rt"><div class="rb" style="width:67%;background:#f59e42"><span class="rbl">5.64g → −0.03ER</span></div></div><span class="rv">5.61% · $444K</span></div>
+  <div class="rrow"><span class="rl" style="color:var(--ink)">401k-A Clean Factor<span>50/30/20 · FSKAX 35+DFSTX 10+FSMDX 5+FSPSX 30+FPADX 20</span></span><div class="rt"><div class="rb" style="width:71%;background:#c2410c"><span class="rbl">5.97g → −0.05ER</span></div></div><span class="rv" style="color:var(--ink)">5.91% · $497K</span></div>
+  <div class="rrow"><span class="rl">401k-B Mini Deep-Factor<span>50/30/20 · 9 funds · uses high-ER actives PEQSX/APHKX/FKEMX</span></span><div class="rt"><div class="rb" style="width:74%;background:#ea7317"><span class="rbl">6.22g → −0.28ER</span></div></div><span class="rv">5.94% · $503K</span></div>
+  <div class="rrow"><span class="rl">401k-C Pure 3-Fund<span>50/30/20 · FSKAX 50+FSPSX 30+FPADX 20 · 0.03% ER</span></span><div class="rt"><div class="rb" style="width:67%;background:#f59e42"><span class="rbl">5.64g → −0.03ER</span></div></div><span class="rv">5.61% · $444K</span></div>
   <div class="rcat-h">— Target date funds —</div>
   <div class="rrow"><span class="rl warn">Index TDF (2065+)<span>All ~90% eq / 10% bonds · 0.08–0.12% ER</span></span><div class="rt"><div class="rb" style="width:52%;background:#9a7124"><span class="rbl">~4.40g → ER + bond drag</span></div></div><span class="rv warn">~4.32% · $271K</span></div>
   <div class="rrow"><span class="rl no">FFSFX (active TDF)<span>~89% eq · active mgmt · ~0.75% ER</span></span><div class="rt"><div class="rb" style="width:41%;background:#caa015"><span class="rbl">4.20g → −0.75ER</span></div></div><span class="rv no">3.45% · $194K</span></div>
@@ -487,11 +490,11 @@ table.ctable tr.grp-tdf td:first-child:not([colspan]),table.rtable tr.grp-tdf td
   </tr></thead>
   <tbody>
       <tr class="tbl-cat"><td colspan="10">— Recommended sleeves —</td></tr>
-      <tr class="intl-row grp-rec"><td><span style="color:var(--accent-primary)"></span> Deep-Factor Roth (11-fund)</td><td class="mono">100%</td><td>Deep+intl OW</td><td class="mono">0.22%</td><td class="yn">n/a (Roth)</td><td>11</td><td class="mono">6.65%</td><td class="mono" style="color:var(--accent-primary);font-weight:600">6.65%</td><td class="mono" style="color:var(--accent-primary);font-weight:600">$657K</td><td class="mono">— baseline</td></tr>
-      <tr class="intl-row grp-rec"><td><span style="color:var(--accent-primary)"></span> Harvest Taxable (6-fund)</td><td class="mono">100%</td><td>Mild+SCV+intl</td><td class="mono">0.204%</td><td class="yn">add in calc</td><td>6</td><td class="mono">6.31%</td><td class="mono" style="color:var(--accent-primary);font-weight:600">6.31%</td><td class="mono" style="color:var(--accent-primary);font-weight:600">$578K</td><td class="mono d-up">−$79K</td></tr>
+      <tr class="intl-row grp-rec"><td>Deep-Factor Roth (11-fund)</td><td class="mono">100%</td><td>Deep+intl OW</td><td class="mono">0.22%</td><td class="yn">n/a (Roth)</td><td>11</td><td class="mono">6.65%</td><td class="mono" style="font-weight:600">6.65%</td><td class="mono" style="font-weight:600">$657K</td><td class="mono">— baseline</td></tr>
+      <tr class="intl-row grp-rec"><td>Harvest Taxable (6-fund)</td><td class="mono">100%</td><td>Mild+SCV+intl</td><td class="mono">0.204%</td><td class="yn">add in calc</td><td>6</td><td class="mono">6.31%</td><td class="mono" style="font-weight:600">6.31%</td><td class="mono" style="font-weight:600">$578K</td><td class="mono d-up">−$79K</td></tr>
       <tr class="tbl-cat"><td colspan="10">— Other Roth sleeves (deep-factor) —</td></tr>
-      <tr class="intl-row grp-roth"><td><span style="color:var(--orange)"></span> Roth-Forward SCV (12-fund)</td><td class="mono">100%</td><td>Deep+intl OW</td><td class="mono">0.244%</td><td class="no">No</td><td>11</td><td class="mono">7.22%</td><td class="mono" style="color:var(--orange)">6.98%</td><td class="mono" style="color:var(--orange)">$743K</td><td class="mono d-dn">+$86K</td></tr>
-      <tr class="intl-row grp-roth"><td><span style="color:var(--teal)"></span> Deep-Factor Roth (13-fund Dual)</td><td class="mono">100%</td><td>Deep · AVUV+DFSV 18%</td><td class="mono">0.266%</td><td class="no">No</td><td>13</td><td class="mono">7.36%</td><td class="mono yn">7.09%</td><td class="mono yn">$775K</td><td class="mono d-up">+$118K</td></tr>
+      <tr class="intl-row grp-roth"><td>Roth-Forward SCV (12-fund)</td><td class="mono">100%</td><td>Deep+intl OW</td><td class="mono">0.244%</td><td class="no">No</td><td>11</td><td class="mono">7.22%</td><td class="mono">6.98%</td><td class="mono">$743K</td><td class="mono d-dn">+$86K</td></tr>
+      <tr class="intl-row grp-roth"><td>Deep-Factor Roth (13-fund Dual)</td><td class="mono">100%</td><td>Deep · AVUV+DFSV 18%</td><td class="mono">0.266%</td><td class="no">No</td><td>13</td><td class="mono">7.36%</td><td class="mono yn">7.09%</td><td class="mono yn">$775K</td><td class="mono d-up">+$118K</td></tr>
       <tr class="opt-row grp-roth"><td>Avantis/DFA Roth (64/28/8)</td><td class="mono">100%</td><td>Deep (soft SCV)</td><td class="mono">0.245%</td><td class="no">No</td><td>11</td><td class="mono">6.63%</td><td class="mono">6.38%</td><td class="mono">$593K</td><td class="mono d-dn">−$64K</td></tr>
       <tr class="tbl-cat"><td colspan="10">— Other taxable sleeves (harvest-optimized) —</td></tr>
       
@@ -499,17 +502,17 @@ table.ctable tr.grp-tdf td:first-child:not([colspan]),table.rtable tr.grp-tdf td
       
       <tr class="tbl-cat"><td colspan="10">— Variants —</td></tr>
       
-      <tr class="multi grp-variant"><td><span style="color:var(--red)"></span> Concentrated SCV (rejected)</td><td class="mono">100%</td><td>Very deep SCV</td><td class="mono">0.24%</td><td class="no">No</td><td>11</td><td class="mono">7.01%</td><td class="mono">6.92%</td><td class="mono">$726K</td><td class="mono d-dn">+$69K</td></tr>
-      <tr class="multi grp-variant"><td><span style="color:var(--amber)"></span> Two-Fund Deep Value</td><td class="mono">100%</td><td>Deep V + SC intl</td><td class="mono">0.27%</td><td class="no">No</td><td>2</td><td class="mono">7.10%</td><td class="mono">6.83%</td><td class="mono">$703K</td><td class="mono d-dn">+$46K</td></tr>
-      <tr class="multi grp-variant"><td><span style="color:var(--amber)"></span> Deep-Factor + Momentum</td><td class="mono">100%</td><td>Deep V+M</td><td class="mono">0.25%</td><td class="no">No</td><td>12</td><td class="mono">7.04%</td><td class="mono">6.79%</td><td class="mono">$692K</td><td class="mono d-dn">+$35K</td></tr>
-      <tr class="multi grp-variant"><td><span style="color:var(--teal)"></span> Avantis-Only Factor (5-fund)</td><td class="mono">100%</td><td>Mod V+SC</td><td class="mono">0.20%</td><td class="no">No</td><td>5</td><td class="mono">6.79%</td><td class="mono">6.59%</td><td class="mono">$642K</td><td class="mono d-dn">−$15K</td></tr>
+      <tr class="multi grp-variant"><td>Concentrated SCV (rejected)</td><td class="mono">100%</td><td>Very deep SCV</td><td class="mono">0.24%</td><td class="no">No</td><td>11</td><td class="mono">7.01%</td><td class="mono">6.92%</td><td class="mono">$726K</td><td class="mono d-dn">+$69K</td></tr>
+      <tr class="multi grp-variant"><td>Two-Fund Deep Value</td><td class="mono">100%</td><td>Deep V + SC intl</td><td class="mono">0.27%</td><td class="no">No</td><td>2</td><td class="mono">7.10%</td><td class="mono">6.83%</td><td class="mono">$703K</td><td class="mono d-dn">+$46K</td></tr>
+      <tr class="multi grp-variant"><td>Deep-Factor + Momentum</td><td class="mono">100%</td><td>Deep V+M</td><td class="mono">0.25%</td><td class="no">No</td><td>12</td><td class="mono">7.04%</td><td class="mono">6.79%</td><td class="mono">$692K</td><td class="mono d-dn">+$35K</td></tr>
+      <tr class="multi grp-variant"><td>Avantis-Only Factor (5-fund)</td><td class="mono">100%</td><td>Mod V+SC</td><td class="mono">0.20%</td><td class="no">No</td><td>5</td><td class="mono">6.79%</td><td class="mono">6.59%</td><td class="mono">$642K</td><td class="mono d-dn">−$15K</td></tr>
       <tr class="tbl-cat"><td colspan="10">— Multi-ETF comparators —</td></tr>
-      <tr class="multi grp-multi"><td>Merriman Ultimate (10-fund)</td><td class="mono">100%</td><td>Strong V+SC</td><td class="mono">~0.18%</td><td class="no">No</td><td>10</td><td class="mono">6.40%</td><td class="mono" style="color:var(--green)">6.22%</td><td class="mono" style="color:var(--green)">$559K</td><td class="mono d-dn">−$98K</td></tr>
-      <tr class="multi grp-multi"><td>Swedroe 5-Fund</td><td class="mono">100%</td><td>Moderate SC</td><td class="mono">~0.15%</td><td class="no">No</td><td>5</td><td class="mono">6.17%</td><td class="mono" style="color:var(--green)">6.02%</td><td class="mono" style="color:var(--green)">$518K</td><td class="mono d-dn">−$139K</td></tr>
+      <tr class="multi grp-multi"><td>Merriman Ultimate (10-fund)</td><td class="mono">100%</td><td>Strong V+SC</td><td class="mono">~0.18%</td><td class="no">No</td><td>10</td><td class="mono">6.40%</td><td class="mono">6.22%</td><td class="mono">$559K</td><td class="mono d-dn">−$98K</td></tr>
+      <tr class="multi grp-multi"><td>Swedroe 5-Fund</td><td class="mono">100%</td><td>Moderate SC</td><td class="mono">~0.15%</td><td class="no">No</td><td>5</td><td class="mono">6.17%</td><td class="mono">6.02%</td><td class="mono">$518K</td><td class="mono d-dn">−$139K</td></tr>
       <tr class="multi grp-multi"><td>Bogleheads 3-Fund</td><td class="mono">90%</td><td>None</td><td class="mono">~0.04%</td><td class="no">No</td><td>3</td><td class="mono">5.10%</td><td class="mono">5.06%</td><td class="mono">$360K</td><td class="mono d-dn">−$297K</td></tr>
       <tr class="multi grp-multi"><td>Ferri Core-4</td><td class="mono">80%</td><td>None</td><td class="mono">~0.05%</td><td class="no">No</td><td>4</td><td class="mono">5.10%</td><td class="mono">5.05%</td><td class="mono">$359K</td><td class="mono d-dn">−$298K</td></tr>
       <tr class="multi grp-multi"><td>Golden Butterfly</td><td class="mono">40%</td><td>Mild SCV</td><td class="mono">~0.13%</td><td class="no">No</td><td>5</td><td class="mono">4.40%</td><td class="mono warn">4.27%</td><td class="mono warn">$266K</td><td class="mono d-dn">−$391K</td></tr>
-      <tr class="multi grp-multi"><td><span style="color:var(--red)"></span> Larry 30/70 (rejected)</td><td class="mono warn">30%</td><td>Concentrated SCV</td><td class="mono">0.10%</td><td class="no">No</td><td>2</td><td class="mono">5.61%</td><td class="mono">5.51%</td><td class="mono warn">$427K</td><td class="mono d-dn">−$230K</td></tr>
+      <tr class="multi grp-multi"><td>Larry 30/70 (rejected)</td><td class="mono warn">30%</td><td>Concentrated SCV</td><td class="mono">0.10%</td><td class="no">No</td><td>2</td><td class="mono">5.61%</td><td class="mono">5.51%</td><td class="mono warn">$427K</td><td class="mono d-dn">−$230K</td></tr>
       <tr class="tbl-cat"><td colspan="10">— Single-fund comparators —</td></tr>
       <tr class="grp-single"><td>AVGE (all-equity)</td><td class="mono">100%</td><td>Moderate</td><td class="mono">0.23%</td><td class="no">No</td><td>1</td><td class="mono">6.20%</td><td class="mono">5.97%</td><td class="mono">$508K</td><td class="mono d-dn">−$149K</td></tr>
       <tr class="grp-single"><td>DFAW (world equity)</td><td class="mono">100%</td><td>Mild</td><td class="mono">0.25%</td><td class="no">No</td><td>1</td><td class="mono">5.90%</td><td class="mono">5.65%</td><td class="mono">$451K</td><td class="mono d-dn">−$206K</td></tr>
@@ -520,11 +523,11 @@ table.ctable tr.grp-tdf td:first-child:not([colspan]),table.rtable tr.grp-tdf td
       <tr class="multi grp-k401"><td>401k-C Pure 3-Fund</td><td class="mono">100%</td><td>None</td><td class="mono yn">0.03%</td><td class="no">No</td><td>3</td><td class="mono">5.64%</td><td class="mono">5.61%</td><td class="mono">$444K</td><td class="mono d-dn">−$213K</td></tr>
       <tr class="tbl-cat"><td colspan="10">— Target date funds —</td></tr>
       <tr class="tdf grp-tdf"><td>Index TDF (2065+)</td><td class="mono warn">~90%</td><td>None</td><td class="mono">0.08–0.12%</td><td class="no">No</td><td>1</td><td class="mono">4.40%</td><td class="mono warn">~4.32%</td><td class="mono warn">$271K</td><td class="mono d-dn">−$386K</td></tr>
-      <tr class="grp-tdf"><td>FFSFX (active TDF)</td><td class="mono warn">~89%</td><td>Active</td><td class="mono" style="color:var(--red)">~0.75%</td><td class="no">No</td><td>1</td><td class="mono">4.20%</td><td class="mono" style="color:var(--red)">3.45%</td><td class="mono" style="color:var(--red)">$194K</td><td class="mono d-dn">−$463K</td></tr>
+      <tr class="grp-tdf"><td>FFSFX (active TDF)</td><td class="mono warn">~89%</td><td>Active</td><td class="mono">~0.75%</td><td class="no">No</td><td>1</td><td class="mono">4.20%</td><td class="mono">3.45%</td><td class="mono">$194K</td><td class="mono d-dn">−$463K</td></tr>
     </tbody>
 </table>
 </div>
-<div style="font-size:.58rem;font-family:'JetBrains Mono',monospace;color:var(--ink3);margin-top:.3rem;line-height:1.8">
+<div style="font-size:.58rem;font-family:'JetBrains Mono',monospace;margin-top:.3rem;line-height:1.8">
   Combined scenarios (A/B) assume equal $25K split between the Roth sleeve and the Taxable sleeve.<br>
   the Taxable sleeve net includes: fund ER + 0.25% Wealthfront fee − TLH alpha + AVUV dividend drag (Opt/intl-tilt Taxable sleeve, ~0.009%).<br>
   TLH alpha: original Taxable sleeve = 0.55% blended · optimized Taxable sleeve = 0.70% blended · intl-tilt Taxable sleeve = 0.70% blended (40yr v7.1 honest avg) (higher EM vol adds harvesting opportunities).<br>
@@ -533,44 +536,44 @@ table.ctable tr.grp-tdf td:first-child:not([colspan]),table.rtable tr.grp-tdf td
 
 <div class="sh"><span class="sn">2a</span><span class="st">Risk Profiles</span><div class="sr"></div></div>
 <div style="overflow-x:auto">
-<table class="rtable">
+<table class="ctable">
   <thead><tr>
     <th>Portfolio</th><th>Std dev (σ)</th><th>Max drawdown</th><th>Sharpe†</th><th>Factor risk</th><th>Manager risk</th><th>Behavioural</th><th>Wash-sale</th><th>Glide</th>
   </tr></thead>
   <tbody>
-      <tr class="rcat"><td colspan="9">— Recommended sleeves —</td></tr>
+      <tr class="tbl-cat"><td colspan="9">— Recommended sleeves —</td></tr>
       <tr class="intl-row grp-rec"><td><span style="color:var(--accent-primary)"></span> Deep-Factor Roth (11-fund)</td><td><span class="pill pill-b">~21.5%</span></td><td><span class="pill pill-b">100%</span></td><td><span class="pill pill-g" style="font-weight:600;background:#a6d4bf">0.109</span></td><td><span class="pill pill-a">Deep + intl OW</span></td><td><span class="pill pill-a">High · DFA/AVT</span></td><td><span class="pill pill-a">Mod · 11 funds</span></td><td><span class="pill pill-g">Clean</span></td><td><span class="pill pill-g">None (Roth)</span></td></tr>
       <tr class="intl-row grp-rec"><td><span style="color:var(--accent-primary)"></span> Harvest Taxable (6-fund)</td><td><span class="pill pill-b">~17.9%</span></td><td><span class="pill pill-b">~52–58%</span></td><td><span class="pill pill-g" style="font-weight:600;background:#a6d4bf">0.112</span></td><td><span class="pill pill-g">Mild + EM vol</span></td><td><span class="pill pill-a">Mod · AVT-heavy</span></td><td><span class="pill pill-g">Low · 6 funds</span></td><td><span class="pill pill-g">Clean</span></td><td><span class="pill pill-g">None</span></td></tr>
-      <tr class="rcat"><td colspan="9">— Other Roth sleeves (deep-factor) —</td></tr>
+      <tr class="tbl-cat"><td colspan="9">— Other Roth sleeves (deep-factor) —</td></tr>
       <tr class="intl-row grp-roth"><td><span style="color:var(--orange)"></span> Roth-Forward SCV (12-fund)</td><td><span class="pill pill-r">~22%</span></td><td><span class="pill pill-r">~58–64%</span></td><td><span class="pill pill-g">0.122</span></td><td><span class="pill pill-a">High · higher EM</span></td><td><span class="pill pill-g">Low</span></td><td><span class="pill pill-a">Mod · 11 funds</span></td><td><span class="pill pill-g">Clean</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="intl-row grp-roth"><td><span style="color:var(--teal)"></span> Deep-Factor Roth (13-fund Dual)</td><td><span class="pill pill-r">~22.5%</span></td><td><span class="pill pill-r">~58–63%</span></td><td><span class="pill pill-g">0.124</span></td><td><span class="pill pill-r">Very High · 18% pure SCV</span></td><td><span class="pill pill-g">Balanced · DFA/AVT</span></td><td><span class="pill pill-a">Mod · 13 funds</span></td><td><span class="pill pill-k">N/A · no taxable</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="opt-row grp-roth"><td>Avantis/DFA Roth (64/28/8)</td><td><span class="pill pill-r">~21–22%</span></td><td><span class="pill pill-r">~56–62%</span></td><td><span class="pill pill-g">0.101</span></td><td><span class="pill pill-a">High</span></td><td><span class="pill pill-g">Low</span></td><td><span class="pill pill-a">Mod · 11 funds</span></td><td><span class="pill pill-g">Clean</span></td><td><span class="pill pill-g">None</span></td></tr>
-      <tr class="rcat"><td colspan="9">— Other taxable sleeves (harvest-optimized) —</td></tr>
+      <tr class="tbl-cat"><td colspan="9">— Other taxable sleeves (harvest-optimized) —</td></tr>
       
       <tr class="opt-row grp-taxable"><td>Avantis Value Taxable (64/28/8)</td><td><span class="pill pill-b">~16.9%</span></td><td><span class="pill pill-b">~50–55%</span></td><td><span class="pill pill-g">0.096</span></td><td><span class="pill pill-g">Mild+SCV</span></td><td><span class="pill pill-a">Mod · AVT-heavy</span></td><td><span class="pill pill-g">Low · 6 funds</span></td><td><span class="pill pill-g">Clean</span></td><td><span class="pill pill-g">None</span></td></tr>
       
-      <tr class="rcat"><td colspan="9">— Variants —</td></tr>
+      <tr class="tbl-cat"><td colspan="9">— Variants —</td></tr>
       
       <tr class="multi grp-variant"><td><span style="color:var(--red)"></span> Concentrated SCV (rejected)</td><td><span class="pill pill-r" style="background:var(--red-l);color:var(--red);font-weight:600">~26%</span></td><td><span class="pill pill-r" style="background:var(--red-l);color:var(--red);font-weight:600">~62–68%</span></td><td><span class="pill pill-k">0.101</span></td><td><span class="pill pill-r">Very high</span></td><td><span class="pill pill-g">Low</span></td><td><span class="pill pill-a">Mod · 11 funds</span></td><td><span class="pill pill-g">Clean</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="multi grp-variant"><td><span style="color:var(--amber)"></span> Two-Fund Deep Value</td><td><span class="pill pill-r">~22%</span></td><td><span class="pill pill-r">~58–63%</span></td><td><span class="pill pill-b">0.115</span></td><td><span class="pill pill-a">Concentrated V</span></td><td><span class="pill pill-g">Low</span></td><td><span class="pill pill-g">Lowest · 2 funds</span></td><td><span class="pill pill-k">Difficult</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="multi grp-variant"><td><span style="color:var(--amber)"></span> Deep-Factor + Momentum (+ QMOM)</td><td><span class="pill pill-r">~21%</span></td><td><span class="pill pill-r">~56–61%</span></td><td><span class="pill pill-b">0.119</span></td><td><span class="pill pill-a">Deep V + M</span></td><td><span class="pill pill-a">Cross-family</span></td><td><span class="pill pill-a">Mod · 12 funds</span></td><td><span class="pill pill-g">Clean</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="multi grp-variant"><td><span style="color:var(--teal)"></span> Avantis-Only Factor (5-fund)</td><td><span class="pill pill-b">~19.5%</span></td><td><span class="pill pill-b">~53–58%</span></td><td><span class="pill pill-b">0.117</span></td><td><span class="pill pill-a">Mod · SCV tilt</span></td><td><span class="pill pill-gr">Good · mixed</span></td><td><span class="pill pill-g">Low · 5 funds</span></td><td><span class="pill pill-k">No TLH (unless WF)</span></td><td><span class="pill pill-g">None</span></td></tr>
-      <tr class="rcat"><td colspan="9">— Multi-ETF comparators —</td></tr>
+      <tr class="tbl-cat"><td colspan="9">— Multi-ETF comparators —</td></tr>
       <tr class="multi grp-multi"><td>Merriman Ultimate (10-fund)</td><td><span class="pill pill-r">~20.5%</span></td><td><span class="pill pill-r">~55–60%</span></td><td><span class="pill pill-b">0.094</span></td><td><span class="pill pill-a">High · broad factors</span></td><td><span class="pill pill-gr">Good · mixed</span></td><td><span class="pill pill-a">Mod · 10 funds</span></td><td><span class="pill pill-k">No TLH</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="multi grp-multi"><td>Swedroe 5-Fund</td><td><span class="pill pill-b">~19.5%</span></td><td><span class="pill pill-b">~53–58%</span></td><td><span class="pill pill-b">0.088</span></td><td><span class="pill pill-a">Mod · SCV tilt</span></td><td><span class="pill pill-a">AVT-heavy</span></td><td><span class="pill pill-g">Low · 5 funds</span></td><td><span class="pill pill-k">No TLH</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="multi grp-multi"><td>Bogleheads 3-Fund</td><td><span class="pill pill-k">~14.5%</span></td><td><span class="pill pill-k">~42–46%</span></td><td><span class="pill pill-k">0.052</span></td><td><span class="pill pill-g">None</span></td><td><span class="pill pill-g">Very low</span></td><td><span class="pill pill-g">Lowest · 3 funds</span></td><td><span class="pill pill-k">N/A</span></td><td><span class="pill pill-k">10% bonds static</span></td></tr>
       <tr class="multi grp-multi"><td>Ferri Core-4</td><td><span class="pill pill-k">~13.5%</span></td><td><span class="pill pill-k">~40–45%</span></td><td><span class="pill pill-k">0.056</span></td><td><span class="pill pill-g">None</span></td><td><span class="pill pill-g">Very low</span></td><td><span class="pill pill-g">Very low · 4 funds</span></td><td><span class="pill pill-k">N/A</span></td><td><span class="pill pill-k">20% bonds static</span></td></tr>
       <tr class="multi grp-multi"><td>Golden Butterfly</td><td><span class="pill pill-g">~11.5%</span></td><td><span class="pill pill-g">~25–35%</span></td><td><span class="pill pill-k">−0.003</span></td><td><span class="pill pill-g">Mild SCV</span></td><td><span class="pill pill-g">Low</span></td><td><span class="pill pill-g">Low · 5 funds</span></td><td><span class="pill pill-k">N/A</span></td><td><span class="pill pill-g">None · static</span></td></tr>
       <tr class="multi grp-multi"><td><span style="color:var(--red)"></span> Larry 30/70 (rejected) (70% bonds)</td><td><span class="pill pill-g">~8%</span></td><td><span class="pill pill-g">~15–22%</span></td><td><span class="pill pill-g">0.151</span></td><td><span class="pill pill-g">Concentrated SCV</span></td><td><span class="pill pill-g">Low</span></td><td><span class="pill pill-g">Lowest · 2 funds</span></td><td><span class="pill pill-k">N/A</span></td><td><span class="pill pill-k">70% bonds static</span></td></tr>
-      <tr class="rcat"><td colspan="9">— Single-fund comparators —</td></tr>
+      <tr class="tbl-cat"><td colspan="9">— Single-fund comparators —</td></tr>
       <tr class="grp-single"><td>AVGE (all-equity)</td><td><span class="pill pill-b">~17.5%</span></td><td><span class="pill pill-b">~50–55%</span></td><td><span class="pill pill-b">0.095</span></td><td><span class="pill pill-b">Mod</span></td><td><span class="pill pill-a">AVT single</span></td><td><span class="pill pill-g">Lowest · 1 fund</span></td><td><span class="pill pill-g">N/A</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="grp-single"><td>DFAW (world equity)</td><td><span class="pill pill-b">~16.5%</span></td><td><span class="pill pill-b">~48–53%</span></td><td><span class="pill pill-k">0.082</span></td><td><span class="pill pill-g">Mild</span></td><td><span class="pill pill-a">DFA single</span></td><td><span class="pill pill-g">Lowest · 1 fund</span></td><td><span class="pill pill-g">N/A</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="grp-single"><td>VT (total world)</td><td><span class="pill pill-b">~16.5%</span></td><td><span class="pill pill-k">~48–53%</span></td><td><span class="pill pill-k">0.044</span></td><td><span class="pill pill-g">None</span></td><td><span class="pill pill-g">Very low</span></td><td><span class="pill pill-g">Lowest · 1 fund</span></td><td><span class="pill pill-g">N/A</span></td><td><span class="pill pill-g">None</span></td></tr>
-      <tr class="rcat"><td colspan="9">— 401k mutual-fund-only —</td></tr>
+      <tr class="tbl-cat"><td colspan="9">— 401k mutual-fund-only —</td></tr>
       <tr class="multi grp-k401"><td><strong>401k-A Clean Factor</strong></td><td><span class="pill pill-b">~17.5%</span></td><td><span class="pill pill-b">~52%</span></td><td><span class="pill pill-gr">0.092</span></td><td><span class="pill pill-a">Mild · DFSTX</span></td><td><span class="pill pill-g">Low</span></td><td><span class="pill pill-g">Low · 5 funds</span></td><td><span class="pill pill-k">No TLH</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="multi grp-k401"><td>401k-B Mini Deep-Factor</td><td><span class="pill pill-b">~17.8%</span></td><td><span class="pill pill-b">~53%</span></td><td><span class="pill pill-gr">0.092</span></td><td><span class="pill pill-a">Mod · multi</span></td><td><span class="pill pill-a">3 active funds</span></td><td><span class="pill pill-a">Mod · 9 funds</span></td><td><span class="pill pill-k">No TLH</span></td><td><span class="pill pill-g">None</span></td></tr>
       <tr class="multi grp-k401"><td>401k-C Pure 3-Fund</td><td><span class="pill pill-b">~16.5%</span></td><td><span class="pill pill-b">~50%</span></td><td><span class="pill pill-k">0.079</span></td><td><span class="pill pill-g">None</span></td><td><span class="pill pill-g">Lowest</span></td><td><span class="pill pill-g">Lowest · 3</span></td><td><span class="pill pill-k">No TLH</span></td><td><span class="pill pill-g">None</span></td></tr>
-      <tr class="rcat"><td colspan="9">— Target date funds —</td></tr>
+      <tr class="tbl-cat"><td colspan="9">— Target date funds —</td></tr>
       <tr class="tdf grp-tdf"><td>Index TDF (2065+)</td><td><span class="pill pill-k">~15.5%</span></td><td><span class="pill pill-k">~42–47%</span></td><td><span class="pill pill-r">~0.001</span></td><td><span class="pill pill-g">None</span></td><td><span class="pill pill-g">Low</span></td><td><span class="pill pill-g">Lowest · 1 fund</span></td><td><span class="pill pill-g">N/A</span></td><td><span class="pill pill-r">Auto → 50% bonds</span></td></tr>
       <tr class="tdf grp-tdf"><td>FFSFX (active TDF)</td><td><span class="pill pill-k">~15.5%</span></td><td><span class="pill pill-k">~43–48%</span></td><td><span class="pill pill-r">−0.055</span></td><td><span class="pill pill-g">None</span></td><td><span class="pill pill-a">Active mgr</span></td><td><span class="pill pill-g">Lowest · 1 fund</span></td><td><span class="pill pill-g">N/A</span></td><td><span class="pill pill-r">Active + glide</span></td></tr>
     </tbody>
@@ -579,14 +582,26 @@ table.ctable tr.grp-tdf td:first-child:not([colspan]),table.rtable tr.grp-tdf td
 <div style="font-size:.58rem;font-family:'JetBrains Mono',monospace;color:var(--ink3);margin-top:.3rem">† Sharpe = (net return − 4.3% risk-free rate) / std dev (σ). Highest: Harvest Taxable (6-fund) at 0.112 (pre-TLH) — see §2e for detailed risk-adjusted analysis.</div>
 
 <div class="sh"><span class="sn">2b</span><span class="st">Sharpe Rankings & Risk/Return Scatter</span><div class="sr"></div></div>
+<div id="s2bfilter" style="display:flex;flex-wrap:wrap;gap:.3rem;margin:.6rem 0 .4rem">
+<button class="s2bbtn active" data-cat="rec">Recommended (2)</button>
+<button class="s2bbtn" data-cat="roth">Other Roth (3)</button>
+<button class="s2bbtn" data-cat="taxable">Other taxable (1)</button>
+<button class="s2bbtn" data-cat="variant">Variants (4)</button>
+<button class="s2bbtn" data-cat="multi">Multi-ETF (6)</button>
+<button class="s2bbtn" data-cat="single">Single funds (3)</button>
+<button class="s2bbtn" data-cat="k401">401k options (3)</button>
+<button class="s2bbtn" data-cat="tdf">Target date (2)</button>
+<button class="s2bbtn" data-cat="_all">Show all</button>
+<button class="s2bbtn" data-cat="_none">Clear</button>
+</div>
 <div class="two" style="align-items:start">
   <div>
     <div style="font-family:'JetBrains Mono',monospace;font-size:.60rem;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:.4rem">Sharpe ratio — top to bottom</div>
-    <div class="chart-sm" style="height:600px"><canvas id="sharpeChart" role="img" aria-label="Horizontal bar chart of Sharpe ratios. On a pre-TLH basis, Larry 30/70 leads at 0.151, then Roth-Forward SCV (12-fund) and Avantis/DFA Roth (64/28/8) at 0.124, Deep-Factor Roth (13-fund Dual) at 0.122, Harvest Taxable (6-fund) at 0.112, Deep-Factor Roth (11-fund) at 0.109, Avantis Value at 0.096. TDFs near 0, FFSFX at -0.055. (Adding back TLH lifts the harvest-optimized taxable sleeves by ~0.04–0.04.)">Sharpe ratios across all portfolios.</canvas></div>
+    <div class="chart-sm" id="sharpeWrap" style="height:600px"><canvas id="sharpeChart" role="img" aria-label="Horizontal bar chart of Sharpe ratios. On a pre-TLH basis, Larry 30/70 leads at 0.151, then Roth-Forward SCV (12-fund) and Avantis/DFA Roth (64/28/8) at 0.124, Deep-Factor Roth (13-fund Dual) at 0.122, Harvest Taxable (6-fund) at 0.112, Deep-Factor Roth (11-fund) at 0.109, Avantis Value at 0.096. TDFs near 0, FFSFX at -0.055. (Adding back TLH lifts the harvest-optimized taxable sleeves by ~0.04–0.04.)">Sharpe ratios across all portfolios.</canvas></div>
   </div>
   <div>
     <div style="font-family:'JetBrains Mono',monospace;font-size:.60rem;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:.4rem">Std dev (σ) vs net return — efficient frontier perspective</div>
-    <div class="chart-sm" style="height:380px"><canvas id="scatterChart" role="img" aria-label="Scatter plot of portfolio std dev (σ) versus expected net return. Harvest Taxable (6-fund) and Avantis Value Taxable (64/28/8) upper-left (high return, moderate vol). Deep-Factor Roth (11-fund), Roth-Forward SCV, Deep-Factor Roth (13-fund Dual) upper-right (high return, higher vol). TDFs and bond-heavy variants lower area.">Risk-return positions for all portfolios.</canvas></div>
+    <div class="chart-sm" id="scatterWrap" style="height:380px"><canvas id="scatterChart" role="img" aria-label="Scatter plot of portfolio std dev (σ) versus expected net return. Harvest Taxable (6-fund) and Avantis Value Taxable (64/28/8) upper-left (high return, moderate vol). Deep-Factor Roth (11-fund), Roth-Forward SCV, Deep-Factor Roth (13-fund Dual) upper-right (high return, higher vol). TDFs and bond-heavy variants lower area.">Risk-return positions for all portfolios.</canvas></div>
 <div id="scatterReadout" style="min-height:1.1rem;margin:.4rem 0 .1rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--ink2);text-align:center"></div>
 <div id="scatterLegend" style="display:flex;flex-wrap:wrap;gap:.3rem .5rem;margin:.5rem 0 .2rem;font-family:'JetBrains Mono',monospace;font-size:.58rem;line-height:1.3"></div>
   </div>
@@ -690,14 +705,6 @@ table.ctable tr.grp-tdf td:first-child:not([colspan]),table.rtable tr.grp-tdf td
   </div>
 </div>
 <div class="chart-wrap"><canvas id="growthChart" role="img" aria-label="40-year growth chart. Deep-Factor Roth (13-fund Dual) leads at $775K, then Harvest Taxable (6-fund) $578K, Deep-Factor Roth (11-fund) $657K, Roth-Forward SCV $743K. Roth/Taxable sleeves scenarios cluster at $650-705K. Multi-ETF portfolios at $500-560K. 401k-A at $497K. TDFs at $270K. Active FFSFX at $194K.">40-year growth projections for all scenarios and comparators.</canvas></div>
-<div class="outcome-grid" style="grid-template-columns:repeat(6,1fr)">
-  <div class="og-cell" style="background:var(--teal-ll)"><div class="og-lbl" style="color:var(--teal)">Harvest Taxable (6-fund) ★★</div><div class="og-val" style="color:var(--teal)">$578K</div><div class="og-sub">Highest standalone</div></div>
-  <div class="og-cell" style="background:var(--row-rec-hi)"><div class="og-lbl" style="color:var(--accent-primary)">Deep-Factor Roth (11-fund) ★</div><div class="og-val" style="color:var(--accent-primary)">$657K</div><div class="og-sub">Highest combined</div></div>
-  <div class="og-cell" style="background:var(--orange-l)"><div class="og-lbl" style="color:var(--orange)">Roth-Forward SCV (12-fund)</div><div class="og-val" style="color:var(--orange)">$743K</div><div class="og-sub">Roth-only best</div></div>
-  <div class="og-cell" style="background:var(--row-opt)"><div class="og-lbl" style="color:var(--teal)">Avantis Value Taxable (64/28/8) (non-intl the Taxable sleeve TLH)</div><div class="og-val" style="color:var(--teal)">$499K</div><div class="og-sub">Sharpe 0.138</div></div>
-  <div class="og-cell" style="background:var(--green-l)"><div class="og-lbl" style="color:var(--green)">Best multi-ETF</div><div class="og-val" style="color:var(--green)">$559K</div><div class="og-sub">Merriman Ultimate</div></div>
-  <div class="og-cell" style="background:var(--red-l)"><div class="og-lbl" style="color:var(--red)">Active TDF (worst)</div><div class="og-val" style="color:var(--red)">$194K</div><div class="og-sub">FFSFX · 3.45% net</div></div>
-</div>
 
 <div class="sh"><span class="sn">2e</span><span class="st">Monte Carlo Scenario Analysis</span><div class="sr"></div></div>
 
@@ -776,7 +783,7 @@ table.ctable tr.grp-tdf td:first-child:not([colspan]),table.rtable tr.grp-tdf td
 </div>
 
 <div class="insight teal" style="margin:1rem 0"><strong>Key Monte Carlo insights with full portfolio set:</strong><br><br>
-<strong>1. Harvest Taxable (6-fund) advantage persists but is smaller than v6/v7 suggested.</strong> With honest 0.70%/yr TLH, Harvest Taxable (6-fund)'s median terminal ($438K) still exceeds the Deep-Factor Roth (11-fund)'s ($330K), but the gap narrows vs older modeling. The lower std dev (17.9% vs 21.5%) remains its key advantage.<br><br>
+<strong>1. Harvest Taxable (6-fund) advantage persists but is smaller than simpler models suggest.</strong> With honest 0.70%/yr TLH, Harvest Taxable (6-fund)'s median terminal ($438K) still exceeds the Deep-Factor Roth (11-fund)'s ($330K), but the gap narrows vs older modeling. The lower std dev (17.9% vs 21.5%) remains its key advantage.<br><br>
 <strong>2. Larry 30/70 (Larry) remains the outlier.</strong> Median ~$225K with tight dispersion — wrong horizon for 40-year investor. Sharpe 0.151 is misleading; absolute return too low.<br><br>
 <strong>3. High-vol, high-return portfolios (β, ε) have enormous upside but punishing downside.</strong> Concentrated SCV (rejected) (26% vol) has P95 of ~$3.3M but the Taxable sleeve of ~$28K — a 120× upside-downside range. Risk-adjusted, lower vol wins.<br><br>
 <strong>4. The median-mean gap widens with volatility.</strong> Concentrated SCV (rejected) has mean $1.06M but median $410K — a 2.6× ratio reflecting extreme right-tail skew. Lower-vol portfolios have narrower mean/median spread, making median a better planning target.<br><br>
@@ -1580,8 +1587,8 @@ The investor's plan offers <strong>DFA US Small Cap (DFSTX)</strong> — a genui
     <tr class="rec"><td><strong>Path 1A — Clean Factor ★</strong></td><td>FSKAX 35% · <strong>DFSTX 10%</strong> · FSMDX 5% · FSPSX 30% · FPADX 20%</td><td class="mono yn">~5.91%</td><td><strong>Recommended over 1B.</strong> 50/30/20 intl-tilt matching the analysis framework. Pure index funds + DFSTX for SCV tilt. Weighted ER ~0.05%. Avoids high-ER actives. Captures factor benefit cleanly.</td></tr>
     <tr class="opt-row"><td>Path 1B — Mini intl-tilt Roth sleeve (active)</td><td>FSKAX 25% · <strong>DFSTX 10%</strong> · FSMDX 5% · PEQSX 10% · FSPSX 15% · APHKX 10% · FICQX 5% · FPADX 15% · FKEMX 5%</td><td class="mono">~5.94%</td><td>50/30/20 intl-tilt. <strong>Headline return barely beats 1A (5.94 vs 5.91)</strong> despite 5× higher ER. The 0.03% return advantage is well within model error. <span class="warn">Not worth the ER drag</span> — the active funds don't earn their cost.</td></tr>
     <tr class="opt-row"><td><strong>Path 2 — Clean Three-Fund</strong></td><td>FSKAX 50% · FSPSX 30% · FPADX 20%</td><td class="mono">~5.61%</td><td>Pure 50/30/20 market-cap. Weighted ER ~0.03%. Extreme simplicity, lowest cost. Baseline — anything else must beat this clearly.</td></tr>
-    <tr class="intl-row"><td><strong>Path 3 — VTTSX Target Date Fund</strong></td><td>VTTSX 100%</td><td class="mono warn">~4.32%</td><td>Single-fund set-and-forget. 0.08% ER. Already ~54% US / 36% intl / 10% EM. Solid but 2%+ lower than Path 1.</td></tr>
-    <tr class="multi"><td><strong>Path 4 — Brokerage Link</strong></td><td>Full intl-tilt Roth sleeve via AVUV/AVLV/DFUV/etc. ETFs</td><td class="mono yn">~6.98%</td><td>Pay $100/yr ($25/quarter) for unlimited ETF access. Adds ~0.68% over Path 1. <strong>Breakeven balance: ~$14,700.</strong></td></tr>
+    <tr class="intl-row"><td><strong>Path 3 — VTTSX Target Date Fund</strong></td><td>VTTSX 100%</td><td class="mono warn">~4.32%</td><td>Single-fund set-and-forget. 0.08% ER. Already ~54% US / 36% intl / 10% EM. Solid but ~1.6% lower than Path 1.</td></tr>
+    <tr class="multi"><td><strong>Path 4 — Brokerage Link</strong></td><td>Recommended Roth portfolio (Deep-Factor Roth 11-fund) via AVUV/AVLV/DFUV/etc. ETFs</td><td class="mono yn">~6.65%</td><td>Pay $100/yr ($25/quarter) for unlimited ETF access. Adds ~0.74% over Path 1A. <strong>Breakeven balance: ~$13,500.</strong></td></tr>
   </tbody>
 </table>
 </div>
@@ -1606,18 +1613,45 @@ The investor's plan offers <strong>DFA US Small Cap (DFSTX)</strong> — a genui
 </table>
 </div>
 
-<div class="insight teal" style="margin:1rem 0"><strong>Brokerage link breakeven math (revised):</strong><br><br>
-<strong>Annual fee:</strong> $100 (paid quarterly at $25/quarter)<br>
-<strong>Incremental return vs Path 1A:</strong> ~1.07%/yr (6.98% full intl-tilt Roth sleeve minus 5.91% clean factor)<br>
-<strong>Pure mathematical breakeven:</strong> $100 ÷ 1.07% = $9,346 (year-1 net benefit goes positive above this)<br><br>
-<strong>Practical decision zones (use higher thresholds for margin of safety):</strong><br>
-• <strong>Below $15K:</strong> Stick with Path 1A (Clean Factor). Above the pure breakeven but the small expected gain ($0–60/yr) doesn't justify the switching hassle, factor-drought risk, and fee certainty.<br>
-• <strong>$15K–$30K:</strong> Comfortable zone — net benefit $60–221/yr. Worth the switch.<br>
-• <strong>$30K+:</strong> Clear win — net benefit $221+/yr. Fee becomes &lt;25% of expected gain.<br>
-• <strong>$50K+:</strong> Obvious — fee becomes rounding error relative to factor premium captured.<br><br>
-<strong>Why $15K instead of the $9,346 pure breakeven:</strong> Three reasons. (1) <em>Factor drought risk</em> — value/SCV underperformed broad market for most of 2010-2020. The 1.07%/yr advantage is expected value; in a bad factor decade, brokerage link could trail Path 1A while the investor keep paying $100/yr fees. (2) <em>Hassle cost</em> — initial setup is 4-6 hours, ongoing 1-2 hours/year. At $9.5K with $7/yr benefit, that's $1.50/hr. At $15K with $60/yr, $10/hr — still low, but reasonable. (3) <em>Fee is certain, alpha is uncertain</em> — risk-adjusted, the certain cost needs meaningful margin to be justified by the uncertain gain.<br><br>
-<strong>If balance is &lt;$15K but grows quickly:</strong> If one will cross $15K within 6 months via contributions, switch now to avoid switching twice. Year 1 might be slightly negative; year 2+ is positive. Choose based on whether one would rather optimize the next 6 months or save the switching hassle.<br><br>
-<strong>Special case — mega-backdoor available (§3a.h):</strong> If the investor's plan allows additional after-tax contributions AND in-service distribution to Roth IRA, then money flowing out via that pathway lands in the investor's Roth IRA which already holds full intl-tilt Roth sleeve. The 401k brokerage link only matters for funds that <em>stay</em> in the 401k. If most of the investor's 401k flows to Roth IRA via mega-backdoor, the investor might never need the brokerage link.</div>
+<div class="insight teal" style="margin:1rem 0">
+<strong>Brokerage-link breakeven analysis:</strong> Should the investor pay for a self-directed brokerage window in the 401k to hold the <strong>recommended Roth portfolio (Deep-Factor Roth, 11-fund)</strong> instead of the best standard-menu option?
+</div>
+
+<div style="overflow-x:auto;margin:.6rem 0">
+<table class="ctable">
+<thead>
+<tr><th>Key figure</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>Annual brokerage-link fee</td><td class="mono">$100 ($25/quarter)</td></tr>
+<tr><td>Portfolio held via brokerage link</td><td>Deep-Factor Roth (11-fund) — recommended Roth</td></tr>
+<tr><td>Expected net return (brokerage link)</td><td class="mono">6.65%</td></tr>
+<tr><td>Best standard-menu option (Path 1A)</td><td class="mono">5.91%</td></tr>
+<tr><td>Incremental return</td><td class="mono">+0.74%/yr</td></tr>
+<tr><td>Pure mathematical breakeven balance</td><td class="mono">$100 ÷ 0.74% ≈ $13,500</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="overflow-x:auto;margin:.6rem 0">
+<table class="ctable">
+<thead>
+<tr><th>401k balance</th><th>Net benefit/yr</th><th>Recommendation</th></tr>
+</thead>
+<tbody>
+<tr><td class="mono">Below $13,500</td><td class="mono">negative</td><td>Stick with Path 1A — fee exceeds the expected gain.</td></tr>
+<tr><td class="mono">$13,500–$20,000</td><td class="mono">$0–48</td><td>Marginal — above pure breakeven, but the small gain may not justify setup hassle and factor-drought risk.</td></tr>
+<tr><td class="mono">$20,000–$40,000</td><td class="mono">$48–196</td><td>Reasonable switch — net benefit comfortably positive.</td></tr>
+<tr><td class="mono">$40,000+</td><td class="mono">$196+</td><td>Clear win — fee becomes a small fraction of the factor premium captured.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="insight amber" style="margin:1rem 0">
+<strong>Why a higher practical threshold than the $13,500 pure breakeven:</strong> (1) <em>Factor-drought risk</em> — value/SCV underperformed the broad market for much of 2010–2020; the 0.74%/yr edge is expected value, and in a bad factor decade the brokerage link could trail Path 1A while the $100 fee is still paid. (2) <em>Hassle cost</em> — initial setup runs 4–6 hours plus 1–2 hours/year. (3) <em>The fee is certain; the alpha is not</em> — a certain cost needs meaningful margin to be justified by an uncertain gain.
+<br><br>
+<strong>Special case — mega-backdoor available (§3a.h):</strong> If the plan allows after-tax contributions and in-service distribution to a Roth IRA, dollars flowing out land in the Roth IRA, which already holds the recommended Roth portfolio. The 401k brokerage link only matters for dollars that <em>stay</em> in the 401k — if most of the 401k flows out via mega-backdoor, the brokerage link may never be needed.
+</div>
 
 <div class="insight amber" style="margin:1rem 0"><strong>Simplified 5-fund version of Path 1A:</strong><br><br>
 Path 1A is already only 5 funds: <strong>FSKAX 35% · DFSTX 10% · FSMDX 5% · FSPSX 30% · FPADX 20%</strong>. 50/30/20 intl-tilt matching the main analysis framework. Simpler than the active alternative and more defensible per-dollar.</div>
@@ -1660,7 +1694,7 @@ On $20,000/yr of after-tax contributions over 40 years: ~$300K+ extra retirement
 </table>
 </div>
 
-<div class="insight teal" style="margin:1rem 0"><strong>Path B is likely better for the investor</strong> — the investor's 401k menu is limited (no AVUV, AVLV, DFUV, AVDE, etc.) and the investor's Roth IRA can hold the full intl-tilt Roth sleeve strategy. Rolling after-tax money out to the investor's Roth IRA gets it into the higher-expected-return intl-tilt Roth sleeve holdings rather than 401k-A's mini version. The ~0.95% return premium of intl-tilt Roth sleeve (~6.98%) over 401k-A (~5.95%) compounds significantly over 40 years on rolled-over after-tax money.</div>
+<div class="insight teal" style="margin:1rem 0"><strong>Path B is likely better for the investor</strong> — the investor's 401k menu is limited (no AVUV, AVLV, DFUV, AVDE, etc.) and the investor's Roth IRA can hold the full intl-tilt Roth sleeve strategy. Rolling after-tax money out to the investor's Roth IRA gets it into the higher-expected-return recommended Roth portfolio (Deep-Factor Roth 11-fund) rather than 401k-A's mini version. The ~0.74% return premium of the recommended Roth portfolio (~6.65%) over 401k-A (~5.91%) compounds significantly over 40 years on rolled-over after-tax money.</div>
 
 <div style="margin:1rem 0 .3rem"><div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:.3rem">Conversion cadence — convert as fast as the investor's plan allows</div></div>
 
@@ -1707,7 +1741,7 @@ On $20,000/yr of after-tax contributions over 40 years: ~$300K+ extra retirement
 <strong>Priority:</strong> Make a call to HR/plan provider in the next 7 days asking three specific questions: <em>(1) Does my plan allow after-tax employee contributions beyond the $24,500 Roth 401k limit? (2) Does it allow in-plan Roth conversion? (3) Does it allow in-service distributions to a Roth IRA?</em> The answers determine whether this entire strategy is available to the investor.<br><br>
 <strong>If "yes" to (1) AND ((2) OR (3)):</strong> The mega-backdoor is available. Aim to fill as much of the ~$43K after-tax space as cash flow allows. Even $5-10K/yr of conversion adds materially over 40 years.<br><br>
 <strong>If Path A available (in-plan conversion):</strong> Enable auto-conversion if possible; otherwise self-service biweekly.<br><br>
-<strong>If Path B available (in-service distribution to Roth IRA):</strong> Roll out quarterly. The investor's Roth IRA can hold intl-tilt Roth sleeve's full factor exposure (~6.98% expected) vs 401k-A (~5.91%). The +1.07% return premium on rolled-over money is essentially "free" — one is moving the money for tax reasons anyway.<br><br>
+<strong>If Path B available (in-service distribution to Roth IRA):</strong> Roll out quarterly. The investor's Roth IRA can hold the recommended Roth portfolio (Deep-Factor Roth 11-fund, ~6.65% expected) vs 401k-A (~5.91%). The +0.74% return premium on rolled-over money is essentially "free" — one is moving the money for tax reasons anyway.<br><br>
 <strong>If "no" to (1) — the investor's plan doesn't allow additional after-tax:</strong> This entire subsection doesn't apply. The mega-backdoor is unavailable. The investor's Traditional employer match stays Traditional (tax-deferred); the investor's $24.5K Roth 401k stays Roth; that's the full 401k story. Direct overflow savings to Wealthfront taxable instead.<br><br>
 <strong>Expected wealth impact (assuming plan allows additional after-tax + conversion):</strong><br>
 The mega-backdoor benefit comes from ADDITIONAL after-tax contributions (beyond $24.5K Roth + $3.15K match), not from the match itself. The match is Traditional pre-tax and stays that way. Three contribution-level scenarios:<br>
@@ -2328,7 +2362,15 @@ var scatterChartRef = new Chart(document.getElementById('scatterChart'),{
   }
   function render(){
     cont.innerHTML='';
+    // If the currently-isolated dataset got hidden by the filter, clear isolation
+    if(scatterIsolated!==null && !chart.isDatasetVisible(scatterIsolated)){
+      scatterIsolated=null;
+      applyRadii();
+      updateReadout();
+    }
     chart.data.datasets.forEach(function(ds,idx){
+      // Skip datasets hidden by the 2b group filter
+      if(!chart.isDatasetVisible(idx)) return;
       var chip=document.createElement('span');
       var active=(scatterIsolated===idx);
       chip.style.cssText='display:inline-flex;align-items:center;cursor:pointer;padding:1px 4px;border-radius:3px;white-space:nowrap;opacity:'+((scatterIsolated===null||active)?'1':'0.4')+';'+(active?'background:var(--paper2);outline:1px solid var(--rule2)':'');
@@ -2343,6 +2385,8 @@ var scatterChartRef = new Chart(document.getElementById('scatterChart'),{
       cont.appendChild(chip);
     });
   }
+  // Expose render so the 2b filter can refresh the legend after toggling visibility
+  window.scatterLegendRender = render;
   updateReadout();
   render();
 })();
@@ -4878,6 +4922,171 @@ new Chart(document.getElementById('growthChart'),{
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+</script>
+
+<script>
+/* ── 2b UNIFIED GROUP FILTER (Sharpe bar + scatter + historical CAGR) ── */
+(function(){
+  // Canonical 24-portfolio order index per group (Sharpe bar & histChart share this order)
+  var barGroups = {rec:[0,1],roth:[2,3,4],taxable:[5],variant:[6,7,8,9],multi:[10,11,12,13,14,15],single:[16,17,18],k401:[19,20,21],tdf:[22,23]};
+  // Scatter has 21 datasets (no 401k): indices 0-18 align, then 19=Index TDF,20=FFSFX
+  var scatterGroups = {rec:[0,1],roth:[2,3,4],taxable:[5],variant:[6,7,8,9],multi:[10,11,12,13,14,15],single:[16,17,18],k401:[],tdf:[19,20]};
+  var active = new Set(['rec']);
+
+  function visibleBarIdx(){
+    var s=new Set();
+    active.forEach(function(c){ (barGroups[c]||[]).forEach(function(i){ s.add(i); }); });
+    return s;
+  }
+  function visibleScatterIdx(){
+    var s=new Set();
+    active.forEach(function(c){ (scatterGroups[c]||[]).forEach(function(i){ s.add(i); }); });
+    return s;
+  }
+
+  // For single-dataset bar charts, store the FULL arrays once, then rebuild filtered.
+  function snapshotBar(chart){
+    if(!chart || chart._fullSnap) return;
+    chart._fullSnap = {
+      labels: chart.data.labels.slice(),
+      datasets: chart.data.datasets.map(function(ds){
+        return {
+          data: ds.data.slice(),
+          bg: Array.isArray(ds.backgroundColor)? ds.backgroundColor.slice() : ds.backgroundColor,
+          bc: Array.isArray(ds.borderColor)? ds.borderColor.slice() : ds.borderColor
+        };
+      })
+    };
+  }
+  function applyBar(chart){
+    if(!chart) return;
+    snapshotBar(chart);
+    var snap=chart._fullSnap; var vis=visibleBarIdx();
+    var keep=[]; for(var i=0;i<snap.labels.length;i++){ if(vis.has(i)) keep.push(i); }
+    chart.data.labels = keep.map(function(i){ return snap.labels[i]; });
+    chart.data.datasets.forEach(function(ds,di){
+      var s=snap.datasets[di];
+      ds.data = keep.map(function(i){ return s.data[i]; });
+      if(Array.isArray(s.bg)) ds.backgroundColor = keep.map(function(i){ return s.bg[i]; });
+      if(Array.isArray(s.bc)) ds.borderColor = keep.map(function(i){ return s.bc[i]; });
+    });
+    // Resize the sharpe container height to fit the visible bar count
+    if(chart.canvas && chart.canvas.id==='sharpeChart'){
+      var wrap=document.getElementById('sharpeWrap');
+      if(wrap){
+        var n=Math.max(keep.length,1);
+        var hgt=Math.min(600, Math.max(110, n*26+70));
+        wrap.style.height=hgt+'px';
+      }
+    }
+    chart.resize();
+    chart.update();
+  }
+  function applyScatter(chart){
+    if(!chart) return;
+    var vis=visibleScatterIdx();
+    chart.data.datasets.forEach(function(_,i){ chart.setDatasetVisibility(i, vis.has(i)); });
+    // Scale the scatter container modestly with visible count (keep it readable)
+    var wrap=document.getElementById('scatterWrap');
+    if(wrap){
+      var n=vis.size;
+      var hgt = n<=3 ? 260 : (n<=8 ? 320 : 380);
+      wrap.style.height=hgt+'px';
+    }
+    chart.resize();
+    chart.update();
+    // Refresh the scatter legend so it shows only visible portfolios
+    if(typeof window.scatterLegendRender==='function') window.scatterLegendRender();
+  }
+
+  function applyAll(){
+    if(typeof Chart==='undefined') return;
+    applyBar(Chart.getChart('sharpeChart'));
+    applyScatter(Chart.getChart('scatterChart'));
+  }
+
+  document.querySelectorAll('.s2bbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cat=this.dataset.cat;
+      if(cat==='_all'){ active.clear(); Object.keys(barGroups).forEach(function(c){ active.add(c); }); }
+      else if(cat==='_none'){ active.clear(); }
+      else { if(active.has(cat)) active.delete(cat); else active.add(cat); }
+      document.querySelectorAll('.s2bbtn').forEach(function(b){
+        var bc=b.dataset.cat;
+        if(bc==='_all'||bc==='_none') return;
+        b.classList.toggle('active', active.has(bc));
+      });
+      applyAll();
+    });
+  });
+  setTimeout(applyAll, 300);
+})();
+</script>
+
+<script>
+/* ── COLLAPSIBLE PORTFOLIO GROUPINGS (1b, 1c, 2a, 2c) ── */
+(function(){
+  function groupFromText(t){
+    t=(t||'').toLowerCase();
+    if(t.indexOf('recommended')>=0) return 'rec';
+    if(t.indexOf('roth')>=0) return 'roth';
+    if(t.indexOf('taxable')>=0) return 'taxable';
+    if(t.indexOf('variant')>=0) return 'variant';
+    if(t.indexOf('multi')>=0) return 'multi';
+    if(t.indexOf('single')>=0) return 'single';
+    if(t.indexOf('401k')>=0||t.indexOf('401(k)')>=0) return 'k401';
+    if(t.indexOf('target')>=0) return 'tdf';
+    return null;
+  }
+  function addToggleUI(headerEl){
+    if(headerEl._collapsible) return;
+    headerEl._collapsible=true;
+    headerEl.style.cursor='pointer';
+    headerEl.style.userSelect='none';
+    // prepend a caret
+    var caret=document.createElement('span');
+    caret.className='grp-caret';
+    caret.textContent='▾ ';
+    caret.style.cssText='display:inline-block;transition:transform .15s;font-size:.7em;opacity:.7';
+    // insert caret into the text container (first cell if table)
+    var target = headerEl;
+    var td = headerEl.querySelector('td,div');
+    if(td) target=td;
+    target.insertBefore(caret, target.firstChild);
+    return caret;
+  }
+
+  // === TABLE-BASED (1c, 2a, 2c): tbl-cat / rcat header rows ===
+  document.querySelectorAll('table.ctable tr.tbl-cat, table.ctable tr.rcat, table.rtable tr.tbl-cat, table.rtable tr.rcat').forEach(function(hdr){
+    var caret=addToggleUI(hdr);
+    var collapsed=false;
+    hdr.addEventListener('click', function(){
+      collapsed=!collapsed;
+      if(caret) caret.style.transform = collapsed?'rotate(-90deg)':'';
+      // hide following sibling rows until next category row
+      var row=hdr.nextElementSibling;
+      while(row && !(row.classList.contains('tbl-cat')||row.classList.contains('rcat'))){
+        row.style.display = collapsed?'none':'';
+        row=row.nextElementSibling;
+      }
+    });
+  });
+
+  // === DIV-BASED (1b): rcat-h header divs, rrow siblings ===
+  document.querySelectorAll('.rcat-h').forEach(function(hdr){
+    var caret=addToggleUI(hdr);
+    var collapsed=false;
+    hdr.addEventListener('click', function(){
+      collapsed=!collapsed;
+      if(caret) caret.style.transform = collapsed?'rotate(-90deg)':'';
+      var row=hdr.nextElementSibling;
+      while(row && !row.classList.contains('rcat-h')){
+        row.style.display = collapsed?'none':'';
+        row=row.nextElementSibling;
+      }
+    });
+  });
 })();
 </script>
 </body>
