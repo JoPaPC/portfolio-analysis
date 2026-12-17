@@ -966,6 +966,69 @@ tr.acct-group-row .grp-meta {
   padding-bottom: 8px;
 }
 
+
+/* Matrix Specific Portfolio Picker */
+.picker-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  color: var(--text-sec);
+}
+.picker-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.picker-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 10px;
+  min-height: 32px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.picker-btn:hover { border-color: var(--primary); color: var(--primary); }
+.picker-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pick-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-sec);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 36px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+  transition: all 0.15s ease;
+}
+.pick-chip:hover { border-color: var(--primary); color: var(--text); }
+.pick-chip.selected {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
 </style>
 </head>
 <body>
@@ -973,7 +1036,6 @@ tr.acct-group-row .grp-meta {
 <!-- Sticky Frosted Header -->
 <header class="topbar">
   <div class="brand">
-    <div class="brand-mark">F</div>
     <div>
       <div class="brand-title">2027 Factor Portfolio &amp; Tax-Location</div>
       <span class="brand-sub">50/30/20 Global Equity · Covariance Risk · $5K Direct Indexing</span>
@@ -1079,21 +1141,21 @@ tr.acct-group-row .grp-meta {
             <div class="holding-row"><span class="ticker">AVES</span><span>EM Value (0.36%)</span><span class="mono">20%</span></div>
           </div>
 
-          <div class="sub-card">
-            <h3>Taxable Brokerage <span class="badge blue">0.20% Blended</span></h3>
+          <div class="sub-card featured">
+            <h3>Taxable Brokerage <span class="badge blue">0.37% Blended</span></h3>
             <p class="prose-block" style="font-size:13px;color:var(--text-sec);margin:0 0 10px;">
-              <strong>Hybrid S&amp;P 500 Direct + Satellites ($5K+ · 2 Accounts):</strong> Wealthfront S&amp;P 500 Direct is a standalone stock-only account (no ETFs allowed inside it); hold the 38% US core there and your 62% ETF satellites in a separate $0-fee brokerage (or a separate WF AIA for automated ETF TLH).
+              <strong>WF 2-Account Stitch ($14.3K+ · 100% Automated):</strong> Zero manual trading. Acct 1 holds the 35% US core in standalone S&amp;P 500 Direct (0.09% · $5K min); Acct 2 holds the 65% satellites in WF Automated Investing (0.25% + ER) for daily automated ETF TLH &amp; cross-account wash-sale coordination.
             </p>
-            <div class="holding-row"><span class="ticker">SP500D</span><span>WF S&amp;P 500 Direct (0.09% · Stock TLH)</span><span class="mono">38%</span></div>
-            <div class="holding-row"><span class="ticker">AVUV</span><span>US Small Value (0.25% · ↔ DFSV)</span><span class="mono">12%</span></div>
-            <div class="holding-row"><span class="ticker">AVDE</span><span>Intl Dev Core (0.23% · ↔ DFAI · FTC)</span><span class="mono">30%</span></div>
-            <div class="holding-row"><span class="ticker">AVEM</span><span>EM Core (0.33% · ↔ DFAE · FTC)</span><span class="mono">20%</span></div>
+            <div class="holding-row"><span class="ticker">SP500D</span><span>WF S&amp;P 500 Direct (0.09% · Auto Stock TLH)</span><span class="mono">35%</span></div>
+            <div class="holding-row"><span class="ticker">AVUV</span><span>WF AIA · US Small Value (0.50% · Auto ↔ DFSV)</span><span class="mono">15%</span></div>
+            <div class="holding-row"><span class="ticker">AVDE</span><span>WF AIA · Intl Dev Core (0.48% · Auto ↔ DFAI)</span><span class="mono">30%</span></div>
+            <div class="holding-row"><span class="ticker">AVEM</span><span>WF AIA · EM Core (0.58% · Auto ↔ DFAE)</span><span class="mono">20%</span></div>
           </div>
 
           <div class="sub-card">
             <h3>Employer 401(k) <span class="badge amber">0.07% ER</span></h3>
             <p class="prose-block" style="font-size:13px;color:var(--text-sec);margin:0 0 10px;">
-              <strong>401k-A Clean Factor Ballast:</strong> Ultra-low-cost institutional funds act as your zero-tax-friction household rebalancing hub. Open BrokerageLink ($100/yr) once 401(k) balance exceeds $25K–$30K.
+              <strong>401k-A Clean 50/30/20 Core:</strong> Ultra-low-cost institutional funds mirror your 50/30/20 allocation while under $25K. Open BrokerageLink ($100/yr) once 401(k) balance exceeds $25K–$30K to mirror Roth-5.
             </p>
             <div class="holding-row"><span class="ticker">FSKAX</span><span>US Total Market (0.015%)</span><span class="mono">30%</span></div>
             <div class="holding-row"><span class="ticker">DFSTX</span><span>DFA US Small Cap (0.25%)</span><span class="mono">15%</span></div>
@@ -1104,103 +1166,21 @@ tr.acct-group-row .grp-meta {
         </div>
 
         <div class="callout prose-block mt-16">
-          <strong>Household Asset-Location Rule:</strong> When Roth IRA + HSA represent 15%–40% of total household investable assets, do not mirror 50/30/20 inside every account. Fill Roth/HSA with <strong>DFAT, AVDV, and AVES</strong> (highest expected return &amp; non-qualified dividend drag), hold <strong>S&amp;P 500 Direct + AVDE</strong> in Taxable (lowest yield + stock-level TLH + Foreign Tax Credit), and use the <strong>401(k)</strong> to balance total household weights back to exactly 50% US / 30% Intl Dev / 20% EM.
+          <strong>Mirrored-Region, Located-Factor Rule:</strong> Keep <strong>50% US / 30% Intl Dev / 20% EM inside every wrapper</strong> to eliminate cross-account regional drift, rebalancing tax friction, and pre-tax vs. after-tax regional distortion. Instead of segregating regions, locate <em>factor intensity &amp; tax efficiency</em>: hold deep value (<strong>AVLV, DFAT, AVIV, AVDV, AVES</strong>) in Roth &amp; 401(k) BrokerageLink, and low-yield, TLH-optimized core/light-tilt (<strong>S&amp;P 500 Direct, AVUV, AVDE, AVEM</strong>) in Taxable with 0% wash-sale overlap.
         </div>
       </div>
     </details>
 
-    <!-- 1.2 Interactive Household Asset-Location Optimizer -->
-    <details class="section-card" open>
-      <summary>
-        <span class="sum-left">Household Asset-Location Optimizer <span class="sum-tag blue">Interactive Tool</span></span>
-        <span class="chevron">▾</span>
-      </summary>
-      <div class="card-body">
-        <div class="pill-row">
-          <button class="filter-pill active" type="button" onclick="applyLocPreset('early', this)">Early Career ($100K)</button>
-          <button class="filter-pill" type="button" onclick="applyLocPreset('mid', this)">Mid-Career ($450K)</button>
-          <button class="filter-pill" type="button" onclick="applyLocPreset('peak', this)">Peak Accumulator ($1.5M)</button>
-        </div>
-
-        <div class="controls-grid cols-4">
-          <div class="field">
-            <label for="locRoth">Roth IRA + HSA ($)</label>
-            <input id="locRoth" type="number" min="0" step="5000" value="30000" oninput="updateAssetLocation()">
-          </div>
-          <div class="field">
-            <label for="loc401k">Traditional / Roth 401(k) ($)</label>
-            <input id="loc401k" type="number" min="0" step="5000" value="45000" oninput="updateAssetLocation()">
-          </div>
-          <div class="field">
-            <label for="locTax">Taxable Brokerage ($)</label>
-            <input id="locTax" type="number" min="0" step="5000" value="25000" oninput="updateAssetLocation()">
-          </div>
-          <div class="field">
-            <label for="locBracket">Fed Marginal Bracket (2027)</label>
-            <select id="locBracket" onchange="updateAssetLocation()">
-              <option value="0.12">12% Fed (+5% MA)</option>
-              <option value="0.22">22% Fed (+5% MA)</option>
-              <option value="0.24" selected>24% Fed (+5% MA + 3.8% NIIT)</option>
-              <option value="0.32">32% Fed (+5% MA + 3.8% NIIT)</option>
-              <option value="0.35">35% Fed (+5% MA + 3.8% NIIT)</option>
-              <option value="0.37">37% Fed (+5% MA + 3.8% NIIT)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="kpi-grid" style="margin-bottom:14px;">
-          <div class="kpi-card">
-            <div class="kpi-label">Total Household Portfolio</div>
-            <div class="kpi-val" id="locTotalVal">—</div>
-            <div class="kpi-sub">50% US / 30% Intl / 20% EM</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Annual Tax-Location Alpha</div>
-            <div class="kpi-val good" id="locAlphaBps">—</div>
-            <div class="kpi-sub">vs. Mirrored 50/30/20</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Taxable Div Drag Saved</div>
-            <div class="kpi-val accent" id="locDragSaved">—</div>
-            <div class="kpi-sub">Annual tax savings today</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">30-Yr Compounded Gain</div>
-            <div class="kpi-val good" id="loc30YrGain">—</div>
-            <div class="kpi-sub">Extra after-tax wealth</div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="table-wrap">
-            <table id="locTable">
-              <thead>
-                <tr>
-                  <th>Account Wrapper</th>
-                  <th class="num">Balance</th>
-                  <th>Optimal Placement</th>
-                  <th class="num">Est. Tax Drag</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <div class="chart-box">
-            <canvas id="chartAssetLoc"></canvas>
-          </div>
-        </div>
-      </div>
-    </details>
-
-    <!-- 1.3 Curated 12-Portfolio Directory -->
+    <!-- 1.2 Curated 15-Portfolio Directory -->
     <details class="section-card">
       <summary>
-        <span class="sum-left">Curated 14-Portfolio Composition Directory <span class="sum-tag">All Benchmarks</span></span>
+        <span class="sum-left">Curated 15-Portfolio Composition Directory <span class="sum-tag">All Benchmarks</span></span>
         <span class="chevron">▾</span>
       </summary>
       <div class="card-body">
         <div class="pill-row" id="portFilterPills">
-          <button class="filter-pill active" type="button" data-cat="all" onclick="filterPortCards('all', this)">All (14)</button>
+          <button class="filter-pill active" type="button" data-cat="all" onclick="filterPortCards('all', this)">All (15)</button>
+          <button class="filter-pill" type="button" data-cat="unified" onclick="filterPortCards('unified', this)">Unified</button>
           <button class="filter-pill" type="button" data-cat="roth" onclick="filterPortCards('roth', this)">Roth / HSA</button>
           <button class="filter-pill" type="button" data-cat="taxable" onclick="filterPortCards('taxable', this)">Taxable</button>
           <button class="filter-pill" type="button" data-cat="401k" onclick="filterPortCards('401k', this)">401(k)</button>
@@ -1232,7 +1212,8 @@ tr.acct-group-row .grp-meta {
       <div class="card-body">
         <div class="flex-between" style="margin-bottom:12px;">
           <div class="pill-row" style="margin-bottom:0;" id="matrixFilterPills">
-            <button class="filter-pill active" type="button" onclick="filterMatrix('all', this)">All (14)</button>
+            <button class="filter-pill active" type="button" onclick="filterMatrix('all', this)">All (15)</button>
+            <button class="filter-pill" type="button" onclick="filterMatrix('unified', this)">Unified</button>
             <button class="filter-pill" type="button" onclick="filterMatrix('roth', this)">Roth / HSA</button>
             <button class="filter-pill" type="button" onclick="filterMatrix('taxable', this)">Taxable</button>
             <button class="filter-pill" type="button" onclick="filterMatrix('401k', this)">401(k)</button>
@@ -1246,6 +1227,17 @@ tr.acct-group-row .grp-meta {
               <option value="0.35">35% Fed + 5% MA + NIIT</option>
             </select>
           </div>
+        </div>
+
+        <div class="picker-box">
+          <div class="picker-head">
+            <span><strong>Compare Specific Portfolios</strong> · <span id="matrixSelCount">Showing 15 of 15</span> (tap any chips to toggle)</span>
+            <div class="picker-actions">
+              <button type="button" class="picker-btn" onclick="selectAllMatrix()">Select All</button>
+              <button type="button" class="picker-btn" onclick="clearAllMatrix()">Clear</button>
+            </div>
+          </div>
+          <div class="picker-pills" id="matrixPickerPills"></div>
         </div>
 
         <div class="table-wrap">
@@ -1414,7 +1406,7 @@ tr.acct-group-row .grp-meta {
                 <td class="num">$5,000</td>
                 <td class="num">0.09%</td>
                 <td class="num">10.26% (2025) / 12.10% ann.</td>
-                <td class="wrap-cell">Primary US Large-Cap Core (38% sleeve) paired with separate $0-fee satellite brokerage</td>
+                <td class="wrap-cell">Primary US Large-Cap Core (35% sleeve) paired with separate WF AIA satellite account (100% auto-TLH)</td>
               </tr>
               <tr>
                 <td>Wealthfront Nasdaq-100 Direct</td>
@@ -1433,11 +1425,11 @@ tr.acct-group-row .grp-meta {
                 <td class="wrap-cell">One-account hands-off option ($100K–$475K); 0.25% fee applies to all ETF sleeves</td>
               </tr>
               <tr>
-                <td>DIY ETF-Only (VTI / AVUV / AVDE / AVEM)</td>
+                <td>Buy &amp; Hold ETFs (VTI / AVUV / AVDE / AVEM)</td>
                 <td class="wrap-cell"><strong>Single combined account</strong> (Fidelity / Schwab $0 advisory fee)</td>
                 <td class="num">$1</td>
                 <td class="num">0.18% ER</td>
-                <td class="num">~4.35% (ETF-level TLH)</td>
+                <td class="num">0.00% (No Auto TLH)</td>
                 <td class="wrap-cell">Best below $5K, in 0% LTCG bracket, or single-account zero-fee preference</td>
               </tr>
             </tbody>
@@ -1476,7 +1468,7 @@ tr.acct-group-row .grp-meta {
               <tr>
                 <td><strong>Gate 4</strong></td>
                 <td>0% LTCG / 12% Ordinary Bracket (Sabbatical / Grad School)</td>
-                <td><span class="badge amber">HOLD / DIY</span></td>
+                <td><span class="badge amber">HOLD / BUY &amp; HOLD</span></td>
                 <td class="wrap-cell">Tax-gain harvesting at 0% federal LTCG beats paying 0.09% for loss harvesting.</td>
               </tr>
               <tr>
@@ -1494,12 +1486,12 @@ tr.acct-group-row .grp-meta {
     <!-- 3.1a Wealthfront 2-Account Stitch & Pre/Post-Threshold Tax-Minimization Playbook -->
     <details class="section-card" open>
       <summary>
-        <span class="sum-left">Wealthfront Account-Stitch Threshold &amp; Zero-Tax Transition Playbook <span class="sum-tag">Pre vs. Post $13.2K</span></span>
+        <span class="sum-left">Wealthfront Account-Stitch Threshold &amp; Zero-Tax Transition Playbook <span class="sum-tag">Pre vs. Post $14.3K</span></span>
         <span class="chevron">▾</span>
       </summary>
       <div class="card-body">
         <p class="prose-block" style="font-size:13.5px;color:var(--text-sec);margin-top:0;">
-          If you want <strong>100% automated ETF tax-loss harvesting</strong> on your international &amp; SCV satellites (via Wealthfront AIA, 0.25%) alongside <strong>S&amp;P 500 Direct</strong> (0.09%), your exact crossover threshold is <strong>$13,160 total taxable balance</strong> (where 38% US Core = $5,000 minimum)—saving <strong>~8 bps/yr</strong> and unlocking stock-level TLH vs. 1-account WF AIA (0.43%). Because Wealthfront cannot transfer securities between AIA and S&amp;P 500 Direct, follow the zero-sell transition below so you never trigger avoidable capital gains.
+          If you want <strong>100% automated ETF tax-loss harvesting</strong> on your international &amp; SCV satellites (via Wealthfront AIA, 0.25%) alongside <strong>S&amp;P 500 Direct</strong> (0.09%), your exact crossover threshold is <strong>$14,300 total taxable balance</strong> (where 35% US Core = $5,000 minimum)—saving <strong>~6 bps/yr</strong> and unlocking stock-level TLH vs. 1-account WF AIA (0.43%). Because Wealthfront cannot transfer securities between AIA and S&amp;P 500 Direct, follow the zero-sell transition below so you never trigger avoidable capital gains.
         </p>
         <div class="table-wrap">
           <table>
@@ -1514,18 +1506,18 @@ tr.acct-group-row .grp-meta {
             </thead>
             <tbody>
               <tr>
-                <td><strong>Phase 1: Pre-Threshold</strong><br><span class="badge">Taxable &lt; $13,200</span></td>
+                <td><strong>Phase 1: Pre-Threshold</strong><br><span class="badge">Taxable &lt; $14,300</span></td>
                 <td><strong>1 Account:</strong> WF Automated Investing (AIA) only</td>
-                <td class="wrap-cell">38% <code>VTI</code> (↔<code>ITOT</code>) · 12% <code>AVUV</code> (↔<code>DFSV</code>) · 30% <code>AVDE</code> (↔<code>DFAI</code>) · 20% <code>AVEM</code> (↔<code>DFAE</code>)</td>
+                <td class="wrap-cell">35% <code>VTI</code> (↔<code>ITOT</code>) · 15% <code>AVUV</code> (↔<code>DFSV</code>) · 30% <code>AVDE</code> (↔<code>DFAI</code>) · 20% <code>AVEM</code> (↔<code>DFAE</code>)</td>
                 <td class="num">0.43%</td>
                 <td class="wrap-cell">In 0% LTCG bracket (MFJ ≤$102.1K), hold at $0-fee brokerage &amp; Tax-Gain Harvest. Once ≥22% Fed, WF AIA captures automated ETF TLH until $5K cash is ready.</td>
               </tr>
               <tr class="row-highlight">
-                <td><strong>Phase 2: At &amp; Post-Threshold</strong><br><span class="badge green">Taxable ≥ $13,200 + ≥22% Fed</span></td>
+                <td><strong>Phase 2: At &amp; Post-Threshold</strong><br><span class="badge green">Taxable ≥ $14,300 + ≥22% Fed</span></td>
                 <td><strong>2 Accounts (WF Stitch):</strong><br>1. WF S&amp;P 500 Direct<br>2. WF AIA Satellites</td>
-                <td class="wrap-cell"><strong>Acct 1 (38%):</strong> 100% S&amp;P 500 Direct (0.09%)<br><strong>Acct 2 (62%):</strong> 19.4% <code>AVUV</code> · 48.4% <code>AVDE</code> · 32.3% <code>AVEM</code></td>
-                <td class="num"><strong>0.35%</strong></td>
-                <td class="wrap-cell"><strong>Do NOT sell appreciated VTI/ITOT in Acct 2.</strong> Fund Acct 1 with <strong>$5,000 new cash</strong> (or loss-lot proceeds only). In Acct 2, lower VTI target gradually as new monthly deposits (62%) buy satellites—zero forced gains. Route 38% of monthly cash to Acct 1 on the 1st.</td>
+                <td class="wrap-cell"><strong>Acct 1 (35%):</strong> 100% S&amp;P 500 Direct (0.09%)<br><strong>Acct 2 (65%):</strong> 23.1% <code>AVUV</code> · 46.1% <code>AVDE</code> · 30.8% <code>AVEM</code></td>
+                <td class="num"><strong>0.37%</strong></td>
+                <td class="wrap-cell"><strong>Do NOT sell appreciated VTI/ITOT in Acct 2.</strong> Fund Acct 1 with <strong>$5,000 new cash</strong> (or loss-lot proceeds only). In Acct 2, lower VTI target gradually as new monthly deposits (65%) buy satellites—zero forced gains. Route 35% of monthly cash to Acct 1 on the 1st.</td>
               </tr>
               <tr>
                 <td><strong>Phase 3: Mature / Post-Accumulation</strong><br><span class="badge amber">3–5 Yrs After Deposits Stop</span></td>
@@ -1545,7 +1537,7 @@ tr.acct-group-row .grp-meta {
           </table>
         </div>
         <div class="callout blue prose-block mt-12">
-          <strong>Cost vs. Automation Trade-Off:</strong> If you prefer zero advisory fees on the 62% satellite sleeve and don't mind occasional manual ETF swaps, replacing Acct 2 (WF AIA) with a $0-fee Fidelity/Schwab brokerage drops your blended taxable fee from <strong>0.35% → 0.20%</strong> (saving 15 bps/yr) while keeping the exact same 38% S&amp;P 500 Direct core.
+          <strong>No-Manual-Work Comparison:</strong> Manual ETF harvesting is excluded as behavior-dependent. Both 2-account options are <strong>100% hands-off</strong>: <strong>WF 2-Acct Stitch (0.37%)</strong> automates daily TLH across all 4 sleeves (+50 bps TLH), while <strong>Tax-Hybrid (0.20%)</strong> automates TLH on S&amp;P 500 Direct only (+33 bps TLH) and leaves the 65% satellites pure buy-and-hold at $0 advisory fee—yielding virtually identical net returns (~6.88%) with WF 2-Acct Stitch adding automated rebalancing and cross-account wash-sale protection.
         </div>
       </div>
     </details>
@@ -1843,7 +1835,6 @@ tr.acct-group-row .grp-meta {
 
         <div class="controls-grid cols-3">
           <label class="check-row"><input id="retCareerCurve" type="checkbox" checked onchange="runRetireSim()"> Use Career Income Ramp ($115K → $360K by Age 34)</label>
-          <label class="check-row"><input id="retAssetLoc" type="checkbox" checked onchange="runRetireSim()"> Enable Household Asset-Location (+30 bps/yr)</label>
           <label class="check-row"><input id="retMega" type="checkbox" onchange="runRetireSim()"> Enable Mega-Backdoor Roth (+$15K/yr up to $75K 415c)</label>
         </div>
 
@@ -1960,9 +1951,9 @@ tr.acct-group-row .grp-meta {
           <div class="field" id="allocTaxStyleWrap">
             <label for="allocTaxStyle">Taxable Execution Style</label>
             <select id="allocTaxStyle" onchange="updateAllocator()">
-              <option value="wf_stitch" selected>WF 2-Acct Stitch: S&amp;P Direct + WF AIA Satellites (Auto @ $13.2K+)</option>
+              <option value="wf_stitch" selected>WF 2-Acct Stitch: S&amp;P Direct + WF AIA Satellites (Auto @ $14.3K+)</option>
               <option value="hybrid_zero">WF S&amp;P Direct + $0-Fee Brokerage Satellites (0.20%)</option>
-              <option value="wf_1acct">WF 1-Acct AIA Only (Pre-$13.2K)</option>
+              <option value="wf_1acct">WF 1-Acct AIA Only (Pre-$14.3K)</option>
             </select>
           </div>
         </div>
@@ -2092,17 +2083,22 @@ function computeCovVol(weightsObj) {
    ========================================================================== */
 const PORTFOLIOS = [
   {
-    id:'hh_opt', name:'Household-Located Optimal (50/30/20)', short:'HH-Located Opt',
-    cat:'roth', account:'Unified 3-Account', featured:true,
-    desc:'Places SCV & EM Value in Roth/HSA, S&P 500 Direct + FTC Intl in Taxable, and 401k-A as zero-friction ballast.',
-    weights:{ US_LC:0.20, US_SCV:0.30, INTL_CORE:0.15, INTL_SCV:0.15, EM_VAL:0.20 },
-    fee:0.0026, tlhAlphaBase:0.0022, locBonus:0.0028, isTaxable:false,
+    id:'hh_opt', name:'Household Mirrored-Region / Located-Factor (30R / 45K / 25T)', short:'HH-Located Opt',
+    cat:'unified', account:'Unified 3-Account', featured:true,
+    desc:'Mirrored 50/30/20 inside every wrapper (30% Roth / 45% 401k BLink / 25% Taxable) with 0 manual TLH. Locates deep value (Roth-5) in tax-advantaged accounts and 100% automated WF 2-Acct Stitch (35/15/30/20) in Taxable with 0% wash-sale overlap.',
+    weights:{ US_LC:0.0875, US_LV:0.1500, US_SCV:0.2625, INTL_CORE:0.0750, INTL_LV:0.1125, INTL_SCV:0.1125, EM_CORE:0.0500, EM_VAL:0.1500 },
+    taxableWeights:{ US_LC:0.0875, US_SCV:0.0375, INTL_CORE:0.0750, EM_CORE:0.0500 },
+    fee:0.0030, tlhAlphaBase:0.00125, locBonus:0, isTaxable:false,
     holdings:[
-      { t:'SP500D', n:'WF S&P 500 Direct (Taxable)', w:20, er:0.09, acct:'WF S&P 500 Direct (Standalone)' },
-      { t:'DFAT', n:'DFA US Targeted Value (Roth · Wash-Safe)', w:30, er:0.28, acct:'Roth IRA / HSA' },
-      { t:'AVDE', n:'Avantis Intl Dev Core + FTC (↔ DFAI)', w:15, er:0.23, acct:'Separate Brokerage ($0 Fee / WF AIA)' },
-      { t:'AVDV', n:'Intl Dev Small Value (Roth)', w:15, er:0.36, acct:'Roth IRA / HSA' },
-      { t:'AVES', n:'EM Value (Roth / 401k)', w:20, er:0.36, acct:'Roth IRA / 401(k)' }
+      { t:'SP500D', n:'WF S&P 500 Direct (35% of Taxable · Auto Stock TLH)', w:8.75, er:0.09, acct:'Taxable · WF Direct' },
+      { t:'AVUV', n:'WF AIA · US Small Cap Value (15% of Tax · Auto ↔ DFSV)', w:3.75, er:0.50, acct:'Taxable · WF AIA' },
+      { t:'AVDE', n:'WF AIA · Intl Dev Core + FTC (30% of Tax · Auto ↔ DFAI)', w:7.50, er:0.48, acct:'Taxable · WF AIA' },
+      { t:'AVEM', n:'WF AIA · EM Core + FTC (20% of Tax · Auto ↔ DFAE)', w:5.00, er:0.58, acct:'Taxable · WF AIA' },
+      { t:'AVLV', n:'Avantis US Large Value (20% each in Roth & 401k)', w:15.00, er:0.15, acct:'Roth + 401(k) (75%)' },
+      { t:'DFAT', n:'Dimensional US Targeted Value (30% each in Roth & 401k)', w:22.50, er:0.28, acct:'Roth + 401(k) (75%)' },
+      { t:'AVIV', n:'Avantis Intl Large Value (15% each in Roth & 401k)', w:11.25, er:0.25, acct:'Roth + 401(k) (75%)' },
+      { t:'AVDV', n:'Avantis Intl Small Value (15% each in Roth & 401k)', w:11.25, er:0.36, acct:'Roth + 401(k) (75%)' },
+      { t:'AVES', n:'Avantis EM Value (20% each in Roth & 401k)', w:15.00, er:0.36, acct:'Roth + 401(k) (75%)' }
     ]
   },
   {
@@ -2153,53 +2149,53 @@ const PORTFOLIOS = [
     ]
   },
   {
-    id:'tax_hybrid', name:'Tax-Hybrid S&P 500 Direct + Satellites', short:'Tax Hybrid S&P Direct',
-    cat:'taxable', account:'Taxable ($5K+)', featured:true,
-    desc:'Clean 4-position Taxable architecture: S&P 500 Direct (0.09%) + pure Intl Dev AVDE (↔ DFAI) + AVUV (↔ DFSV) + AVEM (↔ DFAE) — exact 50/30/20, 0% overlap with Roth-5 & Roth-11.',
-    weights:{ US_LC:0.38, US_SCV:0.12, INTL_CORE:0.30, EM_CORE:0.20 },
-    fee:0.0020, tlhAlphaBase:0.0042, locBonus:0, isTaxable:true,
+    id:'tax_hybrid', name:'Tax-Hybrid Auto SP500D + Buy-and-Hold Satellites', short:'Tax Hybrid (Auto Core)',
+    cat:'taxable', account:'Taxable ($14.3K+)',
+    desc:'Hands-off hybrid (0 manual TLH): 35% WF S&P 500 Direct (0.09% · automated stock TLH only) + 65% pure buy-and-hold ETFs (AVUV/AVDE/AVEM) at $0 advisory fee. Saves 17 bps/yr vs WF 2-Acct Stitch by skipping satellite TLH.',
+    weights:{ US_LC:0.35, US_SCV:0.15, INTL_CORE:0.30, EM_CORE:0.20 },
+    fee:0.0020, tlhAlphaBase:0.0033, locBonus:0, isTaxable:true,
     holdings:[
-      { t:'SP500D', n:'Wealthfront S&P 500 Direct (Stock TLH)', w:38, er:0.09, acct:'WF S&P 500 Direct (Standalone)' },
-      { t:'AVUV', n:'Avantis US Small Value (↔ DFSV · Wash-Safe)', w:12, er:0.25, acct:'Separate Brokerage ($0 Fee / WF AIA)' },
-      { t:'AVDE', n:'Avantis Intl Dev Core (↔ DFAI · FTC)', w:30, er:0.23, acct:'Separate Brokerage ($0 Fee / WF AIA)' },
-      { t:'AVEM', n:'Avantis EM Equity (↔ DFAE · FTC)', w:20, er:0.33, acct:'Separate Brokerage ($0 Fee / WF AIA)' }
+      { t:'SP500D', n:'Wealthfront S&P 500 Direct (Auto Stock TLH)', w:35, er:0.09, acct:'WF S&P 500 Direct (Standalone)' },
+      { t:'AVUV', n:'Avantis US Small Value (Buy & Hold · No TLH)', w:15, er:0.25, acct:'Fidelity / Schwab ($0 Fee)' },
+      { t:'AVDE', n:'Avantis Intl Dev Core (Buy & Hold · FTC)', w:30, er:0.23, acct:'Fidelity / Schwab ($0 Fee)' },
+      { t:'AVEM', n:'Avantis EM Equity (Buy & Hold · FTC)', w:20, er:0.33, acct:'Fidelity / Schwab ($0 Fee)' }
     ]
   },
   {
     id:'tax_wf_2acct', name:'Tax-WF 2-Acct Stitch (S&P Direct + WF AIA)', short:'Tax WF 2-Acct Stitch',
-    cat:'taxable', account:'Taxable ($13.2K+)', featured:true,
-    desc:'100% hands-off Wealthfront 2-account stitch: Acct 1 = S&P 500 Direct (38%, 0.09%); Acct 2 = WF AIA Satellites (62%: 19.4% AVUV↔DFSV, 48.4% AVDE↔DFAI, 32.3% AVEM↔DFAE). Saves 8 bps & adds stock-level TLH vs 1-Acct WF AIA.',
-    weights:{ US_LC:0.38, US_SCV:0.12, INTL_CORE:0.30, EM_CORE:0.20 },
-    fee:0.0035, tlhAlphaBase:0.0052, locBonus:0, isTaxable:true,
+    cat:'taxable', account:'Taxable ($14.3K+)', featured:true,
+    desc:'100% hands-off Wealthfront 2-account stitch (35/15/30/20): Acct 1 = S&P 500 Direct (35%, 0.09%); Acct 2 = WF AIA Satellites (65%: 23.1% AVUV↔DFSV, 46.1% AVDE↔DFAI, 30.8% AVEM↔DFAE).',
+    weights:{ US_LC:0.35, US_SCV:0.15, INTL_CORE:0.30, EM_CORE:0.20 },
+    fee:0.0037, tlhAlphaBase:0.0050, locBonus:0, isTaxable:true,
     holdings:[
-      { t:'SP500D', n:'Wealthfront S&P 500 Direct (Stock TLH)', w:38, er:0.09, acct:'WF S&P 500 Direct (Acct 1)' },
-      { t:'AVUV', n:'Avantis US Small Value (WF Pair ↔ DFSV)', w:12, er:0.50, acct:'WF AIA Satellites (Acct 2)' },
+      { t:'SP500D', n:'Wealthfront S&P 500 Direct (Stock TLH)', w:35, er:0.09, acct:'WF S&P 500 Direct (Acct 1)' },
+      { t:'AVUV', n:'Avantis US Small Value (WF Pair ↔ DFSV)', w:15, er:0.50, acct:'WF AIA Satellites (Acct 2)' },
       { t:'AVDE', n:'Avantis Intl Dev Core (WF Pair ↔ DFAI · FTC)', w:30, er:0.48, acct:'WF AIA Satellites (Acct 2)' },
       { t:'AVEM', n:'Avantis EM Core (WF Pair ↔ DFAE · FTC)', w:20, er:0.58, acct:'WF AIA Satellites (Acct 2)' }
     ]
   },
   {
-    id:'tax_diy', name:'Tax-DIY Zero-Advisory Factor ETFs', short:'Tax DIY ETFs',
-    cat:'taxable', account:'Taxable (<$5K / DIY)',
-    desc:'Clean 4-fund zero-advisory taxable portfolio with wash-sale-safe TLH pairs (VTI↔ITOT, AVUV↔DFSV, AVDE↔DFAI, AVEM↔DFAE) — exact 50/30/20, 0% overlap with Roth-5 & Roth-11.',
+    id:'tax_diy', name:'Tax-DIY Buy-and-Hold Factor ETFs (No TLH)', short:'Tax Buy & Hold',
+    cat:'taxable', account:'Taxable (Zero-Advisory)',
+    desc:'Zero-advisory, zero-manual-work buy-and-hold baseline (35% VTI / 15% AVUV / 30% AVDE / 20% AVEM). Models 0 bps TLH so you can measure exact net value added by Wealthfront automation.',
     weights:{ US_LC:0.35, US_SCV:0.15, INTL_CORE:0.30, EM_CORE:0.20 },
-    fee:0.0018, tlhAlphaBase:0.0014, locBonus:0, isTaxable:true,
+    fee:0.0018, tlhAlphaBase:0, locBonus:0, isTaxable:true,
     holdings:[
-      { t:'VTI', n:'Vanguard Total Stock (↔ ITOT)', w:35, er:0.03, acct:'Separate Brokerage ($0 Fee / WF AIA)' },
-      { t:'AVUV', n:'Avantis US Small Value (↔ DFSV · Wash-Safe)', w:15, er:0.25, acct:'Separate Brokerage ($0 Fee / WF AIA)' },
-      { t:'AVDE', n:'Avantis Intl Dev Core (↔ DFAI · FTC)', w:30, er:0.23, acct:'Separate Brokerage ($0 Fee / WF AIA)' },
-      { t:'AVEM', n:'Avantis EM Equity (↔ DFAE · FTC)', w:20, er:0.33, acct:'Separate Brokerage ($0 Fee / WF AIA)' }
+      { t:'VTI', n:'Vanguard Total Stock (Buy & Hold)', w:35, er:0.03, acct:'Fidelity / Schwab ($0 Fee)' },
+      { t:'AVUV', n:'Avantis US Small Value (Buy & Hold)', w:15, er:0.25, acct:'Fidelity / Schwab ($0 Fee)' },
+      { t:'AVDE', n:'Avantis Intl Dev Core (Buy & Hold · FTC)', w:30, er:0.23, acct:'Fidelity / Schwab ($0 Fee)' },
+      { t:'AVEM', n:'Avantis EM Equity (Buy & Hold · FTC)', w:20, er:0.33, acct:'Fidelity / Schwab ($0 Fee)' }
     ]
   },
   {
     id:'tax_usdi', name:'Tax-WF Automated Investing + TLH Pairs', short:'Tax WF Automated',
     cat:'taxable', account:'Taxable (WF AIA)',
     desc:'Wealthfront Automated Investing (0.25% advisory + ETF ER) with verified WF TLH pairs (VTI↔ITOT or USDI, AVUV↔DFSV, AVDE↔DFAI, AVEM↔DFAE) — 100% wash-safe vs Roth-5 & Roth-11.',
-    weights:{ US_LC:0.38, US_SCV:0.12, INTL_CORE:0.30, EM_CORE:0.20 },
+    weights:{ US_LC:0.35, US_SCV:0.15, INTL_CORE:0.30, EM_CORE:0.20 },
     fee:0.0043, tlhAlphaBase:0.0048, locBonus:0, isTaxable:true,
     holdings:[
-      { t:'VTI/USDI', n:'WF US Core (VTI↔ITOT or USDI @ $100K+)', w:38, er:0.28, acct:'Wealthfront AIA' },
-      { t:'AVUV', n:'Avantis US SCV (WF Pair ↔ DFSV)', w:12, er:0.50, acct:'Wealthfront AIA' },
+      { t:'VTI/USDI', n:'WF US Core (VTI↔ITOT or USDI @ $100K+)', w:35, er:0.28, acct:'Wealthfront AIA' },
+      { t:'AVUV', n:'Avantis US SCV (WF Pair ↔ DFSV)', w:15, er:0.50, acct:'Wealthfront AIA' },
       { t:'AVDE', n:'Avantis Intl Dev (WF Pair ↔ DFAI)', w:30, er:0.48, acct:'Wealthfront AIA' },
       { t:'AVEM', n:'Avantis EM Core (WF Pair ↔ DFAE)', w:20, er:0.58, acct:'Wealthfront AIA' }
     ]
@@ -2265,6 +2261,16 @@ const PORTFOLIOS = [
     ]
   },
   {
+    id:'sp500_tlh', name:'100% S&P 500 Direct Indexing (WF TLH)', short:'100% SP500 Direct',
+    cat:'bench', account:'Taxable Benchmark ($5K+)',
+    desc:'Single-country US Large-Cap benchmark running 100% in Wealthfront S&P 500 Direct (0.09% fee, automated 500-stock TLH). Isolates US concentration & stock-level TLH vs. global 50/30/20 factor diversification.',
+    weights:{ US_LC:1.00 },
+    fee:0.0009, tlhAlphaBase:0.0095, locBonus:0, isTaxable:true,
+    holdings:[
+      { t:'SP500D', n:'Wealthfront S&P 500 Direct (100% US Large-Cap · Auto Stock TLH)', w:100, er:0.09, acct:'WF S&P 500 Direct' }
+    ]
+  },
+  {
     id:'bal80', name:'80/20 Balanced Deep Factor', short:'80/20 Factor',
     cat:'bench', account:'Lower-Vol Ref',
     desc:'80% Roth-5 Deep Factor + 20% BND for investors seeking lower drawdown risk near retirement.',
@@ -2293,21 +2299,25 @@ function getTaxRates(fedOrd) {
 function evaluatePortfolio(p, fedOrd = 0.24) {
   let gross = 0, divDrag = 0, ftcBoost = 0;
   const rates = getTaxRates(fedOrd);
+  const hasTaxSlice = p.isTaxable || !!p.taxableWeights;
   for (const a of ASSETS) {
     const w = p.weights[a.id] || 0;
     if (!w) continue;
     gross += w * a.cma;
-    if (p.isTaxable) {
-      const qualTax = a.div * a.qual * rates.ltcgTotal;
-      const nonQualTax = a.div * (1 - a.qual) * (rates.ordTotal + (fedOrd >= 0.24 ? 0.038 : 0));
-      divDrag += w * (qualTax + nonQualTax);
-      ftcBoost += w * a.ftc;
+    if (hasTaxSlice) {
+      const tw = p.isTaxable ? w : (p.taxableWeights[a.id] || 0);
+      if (tw > 0) {
+        const qualTax = a.div * a.qual * rates.ltcgTotal;
+        const nonQualTax = a.div * (1 - a.qual) * (rates.ordTotal + (fedOrd >= 0.24 ? 0.038 : 0));
+        divDrag += tw * (qualTax + nonQualTax);
+        ftcBoost += tw * a.ftc;
+      }
     }
   }
   // Scale TLH alpha modestly by marginal bracket relative to 24% base
   const bracketScale = rates.stcgTotal / getTaxRates(0.24).stcgTotal;
   const tlhBoost = p.tlhAlphaBase * bracketScale;
-  const taxAdj = (p.isTaxable ? (-divDrag + ftcBoost) : 0) + tlhBoost + (p.locBonus || 0);
+  const taxAdj = (hasTaxSlice ? (-divDrag + ftcBoost) : 0) + tlhBoost + (p.locBonus || 0);
   const baseNet = gross - p.fee + taxAdj;
   let fv40 = 50000 * Math.pow(1 + baseNet, 40);
   let netNom = baseNet;
@@ -2372,128 +2382,23 @@ function renderHeroKpis() {
   document.getElementById('kpiSharpe').textContent = `Sharpe: ${hh.sharpe.toFixed(2)} (Rf 4.39%)`;
 }
 
-function applyLocPreset(preset, btn) {
-  btn.parentElement.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const map = {
-    early: { roth:30000, k401:45000, tax:25000, br:'0.22' },
-    mid:   { roth:130000, k401:190000, tax:130000, br:'0.24' },
-    peak:  { roth:380000, k401:570000, tax:550000, br:'0.35' }
-  }[preset];
-  document.getElementById('locRoth').value = map.roth;
-  document.getElementById('loc401k').value = map.k401;
-  document.getElementById('locTax').value = map.tax;
-  document.getElementById('locBracket').value = map.br;
-  updateAssetLocation();
-}
-
-function updateAssetLocation() {
-  const roth = Math.max(0, +document.getElementById('locRoth').value || 0);
-  const k401 = Math.max(0, +document.getElementById('loc401k').value || 0);
-  const tax  = Math.max(0, +document.getElementById('locTax').value || 0);
-  const fedOrd = parseFloat(document.getElementById('locBracket').value);
-  const total = Math.max(1, roth + k401 + tax);
-  const rates = getTaxRates(fedOrd);
-
-  // Target household weights: 50% US (20% US_LC + 30% US_SCV), 30% Intl (15% INTL_CORE + 15% INTL_SCV), 20% EM_VAL
-  // Mirrored Taxable drag: holds 50/30/20 deep factor in Taxable
-  const mirroredTaxDragRate =
-    0.20 * (0.013 * 0.99 * rates.ltcgTotal) +
-    0.30 * (0.018 * (0.94 * rates.ltcgTotal + 0.06 * rates.ordTotal)) +
-    0.15 * (0.030 * (0.88 * rates.ltcgTotal + 0.12 * rates.ordTotal) - 0.0022) +
-    0.15 * (0.032 * (0.82 * rates.ltcgTotal + 0.18 * rates.ordTotal) - 0.0024) +
-    0.20 * (0.038 * (0.62 * rates.ltcgTotal + 0.38 * rates.ordTotal) - 0.0022);
-
-  // Optimal Taxable placement: prioritize US_LC (S&P 500 Direct, 1.3% yield, 99% qual, +TLH) then INTL_CORE (FTC)
-  const targetUSLC = total * 0.20;
-  const targetIntlCore = total * 0.15;
-  const taxUSLC = Math.min(tax, targetUSLC);
-  const taxRem1 = Math.max(0, tax - taxUSLC);
-  const taxIntl = Math.min(taxRem1, targetIntlCore);
-  const taxRem2 = Math.max(0, taxRem1 - taxIntl);
-  // Any leftover taxable holds AVUV (low yield 1.8%, 94% qual) before EM
-  const taxSCV = taxRem2;
-
-  const optTaxDragDollars =
-    taxUSLC * (0.013 * 0.99 * rates.ltcgTotal) +
-    taxIntl * (0.030 * (0.88 * rates.ltcgTotal + 0.12 * rates.ordTotal) - 0.0022) +
-    taxSCV  * (0.018 * (0.94 * rates.ltcgTotal + 0.06 * rates.ordTotal));
-
-  const mirroredDragDollars = tax * mirroredTaxDragRate;
-  const annualDragSaved = Math.max(0, mirroredDragDollars - optTaxDragDollars);
-
-  // Add Roth high-growth shelter benefit (SCV/EMV compounding tax-free vs US_LC)
-  const rothShare = roth / total;
-  const shelterBps = Math.min(0.0028, rothShare * 0.0075 * (rates.ltcgTotal / 0.20));
-  const totalAlphaRate = (annualDragSaved / total) + shelterBps;
-
-  // 30-yr compounded difference at 8.1% base
-  const fvBase = total * Math.pow(1.081, 30);
-  const fvOpt  = total * Math.pow(1.081 + totalAlphaRate, 30);
-
-  document.getElementById('locTotalVal').textContent = fmtMoney(total);
-  document.getElementById('locAlphaBps').textContent = fmtBps(totalAlphaRate);
-  document.getElementById('locDragSaved').textContent = fmtDollar(annualDragSaved) + '/yr';
-  document.getElementById('loc30YrGain').textContent = '+' + fmtMoney(fvOpt - fvBase);
-
-  const tbody = document.querySelector('#locTable tbody');
-  const taxPctUSLC = tax ? Math.round((taxUSLC / tax) * 100) : 0;
-  const taxPctIntl = tax ? Math.round((taxIntl / tax) * 100) : 0;
-  const taxPctSCV  = tax ? Math.max(0, 100 - taxPctUSLC - taxPctIntl) : 0;
-
-  tbody.innerHTML = `
-    <tr class="row-highlight">
-      <td><strong>Roth IRA + HSA</strong></td>
-      <td class="num">${fmtDollar(roth)}</td>
-      <td class="wrap-cell">100% High-Alpha Factor: DFAT, AVDV, AVES</td>
-      <td class="num">0.00%</td>
-    </tr>
-    <tr>
-      <td><strong>Taxable Brokerage</strong></td>
-      <td class="num">${fmtDollar(tax)}</td>
-      <td class="wrap-cell">${taxPctUSLC}% S&amp;P 500 Direct · ${taxPctIntl}% AVDE (FTC)${taxPctSCV ? ` · ${taxPctSCV}% AVUV` : ''}</td>
-      <td class="num">${tax ? fmtPct(optTaxDragDollars / tax) : '0.00%'}</td>
-    </tr>
-    <tr>
-      <td><strong>401(k) Ballast</strong></td>
-      <td class="num">${fmtDollar(k401)}</td>
-      <td class="wrap-cell">FSKAX / DFSTX / FSPSX / FPADX to balance 50/30/20</td>
-      <td class="num">0.00% (Deferred)</td>
-    </tr>
-  `;
-
-  const c = chartColors();
-  destroyChart('assetLoc');
-  charts.assetLoc = new Chart(document.getElementById('chartAssetLoc'), {
-    type: 'bar',
-    data: {
-      labels: ['Mirrored 50/30/20', 'Household-Located'],
-      datasets: [
-        { label:'Tax Drag (bps/yr)', data:[+(mirroredTaxDragRate*10000).toFixed(1), +(tax ? (optTaxDragDollars/tax)*10000 : 0).toFixed(1)], backgroundColor:c.rose, borderRadius:6 },
-        { label:'Location Alpha (bps/yr)', data:[0, +(totalAlphaRate*10000).toFixed(1)], backgroundColor:c.primary, borderRadius:6 }
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { labels: { color: c.text, font:{ size:12 } } } },
-      scales: {
-        x: { ticks:{ color:c.text }, grid:{ display:false } },
-        y: { ticks:{ color:c.text, callback:v=>v+' bps' }, grid:{ color:c.grid } }
-      }
-    }
-  });
-}
-
 function renderPortCards(cat = 'all') {
   const grid = document.getElementById('portCardsGrid');
   const list = cat === 'all' ? PORTFOLIOS : PORTFOLIOS.filter(p => p.cat === cat);
   grid.innerHTML = list.map(p => {
     const ev = evaluatePortfolio(p, 0.24);
+    const w = p.weights;
+    const usP = Math.round(((w.US_LC||0)+(w.US_LV||0)+(w.US_SCV||0))*100);
+    const devP = Math.round(((w.INTL_CORE||0)+(w.INTL_LV||0)+(w.INTL_SCV||0))*100);
+    const emP = Math.round(((w.EM_CORE||0)+(w.EM_VAL||0))*100);
+    const bP = Math.round((w.BOND||0)*100);
+    const regStr = bP ? `${usP}/${devP}/${emP} + ${bP}%B` : `${usP}/${devP}/${emP}`;
+    const feeBadge = fmtPct(p.fee) + (p.fixedFee ? ` + $${p.fixedFee}/yr` : ' ER');
     return `
       <div class="sub-card ${p.featured ? 'featured' : ''}">
-        <h3><span>${p.short}</span><span class="badge ${p.featured ? 'green' : ''}">${fmtPct(p.fee)} ER</span></h3>
+        <h3><span>${p.short}</span><span class="badge ${p.featured ? 'green' : ''}">${feeBadge}</span></h3>
         <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
-          ${p.account} · Net Nom <strong class="mono">${fmtPct(ev.netNom)}</strong> · σ <strong class="mono">${fmtPct(ev.vol,1)}</strong>
+          ${p.account} · <strong class="mono">${regStr}</strong> · Net <strong class="mono">${fmtPct(ev.netNom)}</strong> · σ <strong class="mono">${fmtPct(ev.vol,1)}</strong>
         </div>
         <p class="prose-block" style="font-size:12.5px;color:var(--text-sec);margin:0 0 10px;">${p.desc}</p>
         ${p.holdings.map(h => `
@@ -2533,10 +2438,53 @@ function renderCMATable() {
   `).join('');
 }
 
+let selectedMatrixIds = new Set(PORTFOLIOS.map(p => p.id));
+
+function renderMatrixPicker() {
+  const wrap = document.getElementById('matrixPickerPills');
+  if (!wrap) return;
+  wrap.innerHTML = PORTFOLIOS.map(p => {
+    const sel = selectedMatrixIds.has(p.id);
+    return `<button type="button" class="pick-chip ${sel ? 'selected' : ''}" onclick="toggleMatrixPort('${p.id}')">${sel ? '✓ ' : ''}${p.short}</button>`;
+  }).join('');
+  const cnt = document.getElementById('matrixSelCount');
+  if (cnt) cnt.textContent = `Showing ${selectedMatrixIds.size} of ${PORTFOLIOS.length}`;
+}
+
+function toggleMatrixPort(id) {
+  if (selectedMatrixIds.has(id)) selectedMatrixIds.delete(id);
+  else selectedMatrixIds.add(id);
+  currentMatrixCat = 'custom';
+  const pills = document.getElementById('matrixFilterPills');
+  if (pills) pills.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  renderQuantBand();
+}
+
+function selectAllMatrix() {
+  selectedMatrixIds = new Set(PORTFOLIOS.map(p => p.id));
+  currentMatrixCat = 'all';
+  const pills = document.getElementById('matrixFilterPills');
+  if (pills) {
+    pills.querySelectorAll('.filter-pill').forEach((b, i) => b.classList.toggle('active', i === 0));
+  }
+  renderQuantBand();
+}
+
+function clearAllMatrix() {
+  selectedMatrixIds = new Set();
+  currentMatrixCat = 'custom';
+  const pills = document.getElementById('matrixFilterPills');
+  if (pills) pills.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  renderQuantBand();
+}
+
 function filterMatrix(cat, btn) {
   currentMatrixCat = cat;
   btn.parentElement.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  selectedMatrixIds = new Set(
+    (cat === 'all' ? PORTFOLIOS : PORTFOLIOS.filter(p => p.cat === cat)).map(p => p.id)
+  );
   renderQuantBand();
 }
 
@@ -2547,9 +2495,10 @@ function sortMatrix(key) {
 }
 
 function renderQuantBand() {
+  renderMatrixPicker();
   const fedOrd = parseFloat(document.getElementById('matrixBracket').value);
-  let rows = PORTFOLIOS.map(p => evaluatePortfolio(p, fedOrd));
-  if (currentMatrixCat !== 'all') rows = rows.filter(r => r.cat === currentMatrixCat);
+  const allEval = PORTFOLIOS.map(p => evaluatePortfolio(p, fedOrd));
+  let rows = allEval.filter(r => selectedMatrixIds.has(r.id));
 
   rows.sort((a, b) => {
     const va = a[sortState.key], vb = b[sortState.key];
@@ -2558,46 +2507,62 @@ function renderQuantBand() {
   });
 
   const tbody = document.querySelector('#quantTable tbody');
-  tbody.innerHTML = rows.map(r => `
-    <tr class="${r.id === 'hh_opt' || r.id === 'roth6' ? 'row-highlight' : ''}">
-      <td><strong>${r.name}</strong></td>
-      <td>${r.account}</td>
-      <td class="num">${fmtPct(r.gross)}</td>
-      <td class="num">${fmtPct(r.fee)}${r.fixedFee ? ' + $' + r.fixedFee + '/yr' : ''}</td>
-      <td class="num">${r.taxAdj === 0 ? '—' : fmtBps(r.taxAdj)}</td>
-      <td class="num"><strong>${fmtPct(r.netNom)}</strong></td>
-      <td class="num">${fmtPct(r.netReal)}</td>
-      <td class="num">${fmtPct(r.vol, 1)}</td>
-      <td class="num"><strong>${r.sharpe.toFixed(2)}</strong></td>
-      <td class="num">${fmtMoney(r.fv40)}</td>
-    </tr>
-  `).join('');
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--text-sec);padding:18px;">No portfolios selected — tap any chips above or click <strong>Select All</strong> to compare.</td></tr>';
+  } else {
+    tbody.innerHTML = rows.map(r => `
+      <tr class="${r.id === 'hh_opt' || r.id === 'roth6' ? 'row-highlight' : ''}">
+        <td><strong>${r.name}</strong></td>
+        <td>${r.account}</td>
+        <td class="num">${fmtPct(r.gross)}</td>
+        <td class="num">${fmtPct(r.fee)}${r.fixedFee ? ' + $' + r.fixedFee + '/yr' : ''}</td>
+        <td class="num">${r.taxAdj === 0 ? '—' : fmtBps(r.taxAdj)}</td>
+        <td class="num"><strong>${fmtPct(r.netNom)}</strong></td>
+        <td class="num">${fmtPct(r.netReal)}</td>
+        <td class="num">${fmtPct(r.vol, 1)}</td>
+        <td class="num"><strong>${r.sharpe.toFixed(2)}</strong></td>
+        <td class="num">${fmtMoney(r.fv40)}</td>
+      </tr>
+    `).join('');
+  }
 
-  // Frontier Scatter
-  const allEval = PORTFOLIOS.map(p => evaluatePortfolio(p, fedOrd));
+  // Consistent per-portfolio color map so toggled portfolios keep the same color across both charts
   const c = chartColors();
+  const fullPalette = [
+    c.primary, c.accent, '#8B5CF6', c.amber, c.rose,
+    '#06B6D4', '#EC4899', '#84CC16', '#F97316', '#14B8A6',
+    '#6366F1', '#EAB308', '#EF4444', '#0EA5E9', '#A855F7'
+  ];
+  const colorFor = (id) => {
+    const idx = PORTFOLIOS.findIndex(p => p.id === id);
+    return fullPalette[(idx >= 0 ? idx : 0) % fullPalette.length];
+  };
+
+  // Frontier Scatter — strictly bound 1-to-1 to selected portfolios (0 to 15)
   destroyChart('frontier');
   charts.frontier = new Chart(document.getElementById('chartFrontier'), {
     type: 'scatter',
     data: {
-      datasets: [
-        {
-          label: 'Recommended Core',
-          data: allEval.filter(p => p.featured).map(p => ({ x: +(p.vol*100).toFixed(2), y: +(p.netNom*100).toFixed(2), label: p.short })),
-          backgroundColor: c.primary, pointRadius: 7, pointHoverRadius: 9
-        },
-        {
-          label: 'Alternatives & Benchmarks',
-          data: allEval.filter(p => !p.featured).map(p => ({ x: +(p.vol*100).toFixed(2), y: +(p.netNom*100).toFixed(2), label: p.short })),
-          backgroundColor: c.accent, pointRadius: 5, pointHoverRadius: 7
-        }
-      ]
+      datasets: rows.map(p => ({
+        label: p.short,
+        data: [{ x: +(p.vol*100).toFixed(2), y: +(p.netNom*100).toFixed(2), label: p.short }],
+        backgroundColor: colorFor(p.id),
+        borderColor: colorFor(p.id),
+        pointRadius: p.featured ? 7 : 5.5,
+        pointHoverRadius: 9
+      }))
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: {
-        title: { display:true, text:'Risk vs. Net Nominal Return (Covariance σ)', color:c.text, font:{ size:13 } },
-        legend: { labels: { color: c.text } },
+        title: {
+          display: true,
+          text: rows.length
+            ? `Risk vs. Net Nominal Return (${rows.length} Selected)`
+            : 'Risk vs. Net Nominal Return — Select portfolios above to plot',
+          color: c.text, font: { size: 13 }
+        },
+        legend: { display: rows.length <= 8, labels: { color: c.text, boxWidth: 10, font: { size: 11 } } },
         tooltip: {
           callbacks: {
             label: ctx => `${ctx.raw.label}: ${ctx.raw.y}% Net Nom · ${ctx.raw.x}% σ`
@@ -2611,21 +2576,27 @@ function renderQuantBand() {
     }
   });
 
-  // 40-Yr Growth Trajectory (Key 4 Portfolios)
+  // 40-Yr Growth Trajectory — strictly bound 1-to-1 to selected portfolios (0 to 15)
   const years = Array.from({length:41}, (_,i)=>i);
-  const picks = ['hh_opt', 'roth6', 'roth11', 'tax_hybrid', 'vt'].map(id => allEval.find(p => p.id === id));
-  const palette = [c.primary, c.accent, '#8B5CF6', c.amber, c.rose];
   destroyChart('growth40');
   charts.growth40 = new Chart(document.getElementById('chartGrowth40'), {
     type: 'line',
     data: {
       labels: years.map(y => 'Yr ' + y),
-      datasets: picks.map((p, i) => ({
+      datasets: rows.map((p) => ({
         label: p.short,
-        data: years.map(y => Math.round(50000 * Math.pow(1 + p.netNom, y))),
-        borderColor: palette[i],
+        data: years.map(y => {
+          if (p.fixedFee && p.fixedFee > 0) {
+            let bal = 50000;
+            const r = p.gross - p.fee + p.taxAdj;
+            for (let k = 1; k <= y; k++) bal = Math.max(0, (bal - p.fixedFee) * (1 + r));
+            return Math.round(bal);
+          }
+          return Math.round(50000 * Math.pow(1 + p.netNom, y));
+        }),
+        borderColor: colorFor(p.id),
         backgroundColor: 'transparent',
-        borderWidth: i === 0 ? 3 : 2,
+        borderWidth: p.featured ? 2.8 : 1.9,
         pointRadius: 0,
         tension: 0.25
       }))
@@ -2633,8 +2604,14 @@ function renderQuantBand() {
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: {
-        title: { display:true, text:'$50,000 Lump Sum Growth Over 40 Years (Nominal)', color:c.text, font:{ size:13 } },
-        legend: { labels: { color: c.text, boxWidth:12 } },
+        title: {
+          display: true,
+          text: rows.length
+            ? `$50,000 Growth Over 40 Years (${rows.length} Selected)`
+            : '$50,000 Growth Over 40 Years — Select portfolios above to plot',
+          color: c.text, font: { size: 13 }
+        },
+        legend: { display: rows.length <= 8, labels: { color: c.text, boxWidth: 12, font: { size: 11 } } },
         tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${fmtMoney(ctx.raw)}` } }
       },
       scales: {
@@ -2786,9 +2763,9 @@ function updateDICalc() {
     const decayFactor = Math.max(0.28, Math.pow(0.86, y - 1) + 0.55 * freshShare);
     const effHarvestRate = Math.min(harvestY1, harvestY1 * decayFactor);
 
-    // Stock-level TLH vs modest ETF-level TLH (~25% of stock-level)
+    // Automated stock-level TLH vs pure buy-and-hold VTI (0 manual TLH)
     const lossDI = valDI * effHarvestRate;
-    const lossETF = valETF * (effHarvestRate * 0.25);
+    const lossETF = 0;
     cumLosses += lossDI;
 
     carryDI += lossDI;
@@ -2861,7 +2838,7 @@ function updateDICalc() {
       labels,
       datasets: [
         { label:'S&P 500 Direct (After-Tax)', data:seriesDI, borderColor:c.primary, backgroundColor:c.primarySoft, borderWidth:3, pointRadius:0, fill:true },
-        { label:'VTI ETF-Only (After-Tax)', data:seriesETF, borderColor:c.accent, borderWidth:2.5, borderDash:[5,4], pointRadius:0, fill:false }
+        { label:'VTI Buy & Hold (No TLH, After-Tax)', data:seriesETF, borderColor:c.accent, borderWidth:2.5, borderDash:[5,4], pointRadius:0, fill:false }
       ]
     },
     options: {
@@ -2902,12 +2879,10 @@ function runRetireSim() {
   const taxAnnual = Math.max(0, +document.getElementById('retTaxableAnnual').value || 0);
   const spendTarget = Math.max(20000, +document.getElementById('retSpend').value || 130000);
   const useCareer = document.getElementById('retCareerCurve').checked;
-  const useLoc = document.getElementById('retAssetLoc').checked;
   const useMega = document.getElementById('retMega').checked;
 
   const p = evaluatePortfolio(PORTFOLIOS.find(x => x.id === portId), 0.24);
-  const locBoost = (useLoc && p.id !== 'hh_opt') ? 0.0030 : 0;
-  const realRet = p.netReal + locBoost;
+  const realRet = p.netReal;
 
   // Split initial balance: 40% Roth, 40% 401k, 20% Taxable
   let bRoth = startBal * 0.40;
@@ -3118,7 +3093,7 @@ function updateAllocator() {
     const pRoth = PORTFOLIOS.find(x => x.id === (rothStyle === 'roth11' ? 'roth11' : 'roth6'));
     const p401k = PORTFOLIOS.find(x => x.id === 'k401_a');
     const taxStyle = document.getElementById('allocTaxStyle').value;
-    const annualSpSleeve = taxAmt * 0.38 * mult;
+    const annualSpSleeve = taxAmt * 0.35 * mult;
     const meetsDiThreshold = annualSpSleeve >= 5000;
 
     buildGroup(`Roth IRA / HSA · ${pRoth.short}`, pRoth, rothAmt, 'Roth IRA / HSA');
@@ -3136,47 +3111,47 @@ function updateAllocator() {
     if (taxAmt > 0) {
       if (taxStyle === 'wf_1acct' || (taxStyle === 'wf_stitch' && !meetsDiThreshold)) {
         const pWf1 = PORTFOLIOS.find(x => x.id === 'tax_usdi');
-        buildGroup(`Taxable · WF 1-Acct AIA (Pre-$13.2K Threshold)`, pWf1, taxAmt, 'Wealthfront AIA');
+        buildGroup(`Taxable · WF 1-Acct AIA (Pre-$14.3K Threshold)`, pWf1, taxAmt, 'Wealthfront AIA');
       } else if (taxStyle === 'wf_stitch' && meetsDiThreshold) {
         // Split cleanly into 2 separate Wealthfront accounts, each summing to 100% of its own account!
-        const spAmt = taxAmt * 0.38;
-        const satAmt = taxAmt * 0.62;
+        const spAmt = taxAmt * 0.35;
+        const satAmt = taxAmt * 0.65;
         const spPort = {
           weights: { US_LC: 1.0 },
           holdings: [{ t:'SP500D', n:'Wealthfront S&P 500 Direct (Stock TLH)', w:100, er:0.09, acct:'WF S&P 500 Direct' }]
         };
         const satPort = {
-          weights: { US_SCV: 12/62, INTL_CORE: 30/62, EM_CORE: 20/62 },
+          weights: { US_SCV: 15/65, INTL_CORE: 30/65, EM_CORE: 20/65 },
           holdings: [
-            { t:'AVUV', n:'Avantis US Small Value (WF Pair ↔ DFSV)', w:19.4, er:0.50, acct:'WF AIA Satellites' },
-            { t:'AVDE', n:'Avantis Intl Dev Core (WF Pair ↔ DFAI · FTC)', w:48.4, er:0.48, acct:'WF AIA Satellites' },
-            { t:'AVEM', n:'Avantis EM Core (WF Pair ↔ DFAE · FTC)', w:32.2, er:0.58, acct:'WF AIA Satellites' }
+            { t:'AVUV', n:'Avantis US Small Value (WF Pair ↔ DFSV)', w:23.1, er:0.50, acct:'WF AIA Satellites' },
+            { t:'AVDE', n:'Avantis Intl Dev Core (WF Pair ↔ DFAI · FTC)', w:46.1, er:0.48, acct:'WF AIA Satellites' },
+            { t:'AVEM', n:'Avantis EM Core (WF Pair ↔ DFAE · FTC)', w:30.8, er:0.58, acct:'WF AIA Satellites' }
           ]
         };
-        buildGroup(`Taxable Acct 1 · WF S&P 500 Direct (38% of Taxable)`, spPort, spAmt, 'WF S&P 500 Direct');
-        buildGroup(`Taxable Acct 2 · WF AIA Satellites (62% of Taxable)`, satPort, satAmt, 'WF AIA Satellites');
+        buildGroup(`Taxable Acct 1 · WF S&P 500 Direct (35% of Taxable)`, spPort, spAmt, 'WF S&P 500 Direct');
+        buildGroup(`Taxable Acct 2 · WF AIA Satellites (65% of Taxable)`, satPort, satAmt, 'WF AIA Satellites');
       } else {
         // Hybrid: WF S&P Direct + $0-Fee Brokerage Satellites (or Tax-DIY below $5K)
         if (meetsDiThreshold) {
-          const spAmt = taxAmt * 0.38;
-          const satAmt = taxAmt * 0.62;
+          const spAmt = taxAmt * 0.35;
+          const satAmt = taxAmt * 0.65;
           const spPort = {
             weights: { US_LC: 1.0 },
             holdings: [{ t:'SP500D', n:'Wealthfront S&P 500 Direct (Stock TLH)', w:100, er:0.09, acct:'WF S&P 500 Direct' }]
           };
           const satPort = {
-            weights: { US_SCV: 12/62, INTL_CORE: 30/62, EM_CORE: 20/62 },
+            weights: { US_SCV: 15/65, INTL_CORE: 30/65, EM_CORE: 20/65 },
             holdings: [
-              { t:'AVUV', n:'Avantis US Small Value (↔ DFSV)', w:19.4, er:0.25, acct:'Fidelity / Schwab ($0 Fee)' },
-              { t:'AVDE', n:'Avantis Intl Dev Core (↔ DFAI · FTC)', w:48.4, er:0.23, acct:'Fidelity / Schwab ($0 Fee)' },
-              { t:'AVEM', n:'Avantis EM Core (↔ DFAE · FTC)', w:32.2, er:0.33, acct:'Fidelity / Schwab ($0 Fee)' }
+              { t:'AVUV', n:'Avantis US Small Value (Buy & Hold · No TLH)', w:23.1, er:0.25, acct:'Fidelity / Schwab ($0 Fee)' },
+              { t:'AVDE', n:'Avantis Intl Dev Core (Buy & Hold · FTC)', w:46.1, er:0.23, acct:'Fidelity / Schwab ($0 Fee)' },
+              { t:'AVEM', n:'Avantis EM Core (Buy & Hold · FTC)', w:30.8, er:0.33, acct:'Fidelity / Schwab ($0 Fee)' }
             ]
           };
-          buildGroup(`Taxable Acct 1 · WF S&P 500 Direct (38% of Taxable)`, spPort, spAmt, 'WF S&P 500 Direct');
-          buildGroup(`Taxable Acct 2 · $0-Fee Brokerage Satellites (62% of Taxable)`, satPort, satAmt, 'Fidelity / Schwab ($0 Fee)');
+          buildGroup(`Taxable Acct 1 · WF S&P 500 Direct (35% of Taxable)`, spPort, spAmt, 'WF S&P 500 Direct');
+          buildGroup(`Taxable Acct 2 · $0-Fee Brokerage Satellites (65% of Taxable)`, satPort, satAmt, 'Fidelity / Schwab ($0 Fee)');
         } else {
           const pDiy = PORTFOLIOS.find(x => x.id === 'tax_diy');
-          buildGroup(`Taxable · DIY $0-Fee ETFs (Pre-$13.2K Threshold)`, pDiy, taxAmt, 'Fidelity / Schwab ($0 Fee)');
+          buildGroup(`Taxable · Buy & Hold $0-Fee ETFs (Pre-$14.3K Threshold)`, pDiy, taxAmt, 'Fidelity / Schwab ($0 Fee)');
         }
       }
     }
@@ -3303,7 +3278,7 @@ let activeTabId = 'band-blueprint';
 
 function renderTabContent(tabId) {
   if (tabId === 'band-blueprint') {
-    updateAssetLocation();
+    // Blueprint cards and curated directory are static/pre-rendered
   } else if (tabId === 'band-quant') {
     renderQuantBand();
     runMonteCarlo();
