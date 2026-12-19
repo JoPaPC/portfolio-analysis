@@ -1171,7 +1171,88 @@ tr.acct-group-row .grp-meta {
       </div>
     </details>
 
-    <!-- 1.2 Curated 15-Portfolio Directory -->
+    <!-- 1.2 Interactive Account Transition & Wrapper Decision Calculator -->
+    <details class="section-card" open>
+      <summary>
+        <span class="sum-left">Account Transition &amp; Wrapper Decision Calculator <span class="sum-tag blue">When to Switch</span></span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <p class="prose-block" style="font-size:13.5px;color:var(--text-sec);margin-top:0;">
+          Enter your 2027 income, pre-tax deductions, and account balances to see exactly which Taxable setup (<strong>Buy &amp; Hold AVUS</strong> vs. <strong>WF 1-Acct AVUS</strong> vs. <strong>WF 2-Acct Stitch</strong>), <strong>401(k) menu</strong>, and <strong>Roth IRA route</strong> maximize your net after-tax return.
+        </p>
+        <div class="controls-grid cols-3">
+          <div class="field">
+            <label for="decFiling">2027 Filing Status</label>
+            <select id="decFiling" onchange="updateAccountDecision()">
+              <option value="mfj" selected>Married Filing Jointly ($33,200 Std Ded)</option>
+              <option value="single">Single ($16,600 Std Ded)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="decIncome">Gross Annual Income ($)</label>
+            <input id="decIncome" type="number" min="0" step="5000" value="220000" oninput="updateAccountDecision()">
+          </div>
+          <div class="field">
+            <label for="decPreTax">Pre-Tax 401(k) + HSA Deductions ($/yr)</label>
+            <input id="decPreTax" type="number" min="0" step="1000" value="25500" oninput="updateAccountDecision()">
+          </div>
+          <div class="field">
+            <label for="decTaxBal">Taxable Brokerage Balance ($)</label>
+            <input id="decTaxBal" type="number" min="0" step="1000" value="18000" oninput="updateAccountDecision()">
+          </div>
+          <div class="field">
+            <label for="decTaxMo">Monthly New Taxable Deposit ($/mo)</label>
+            <input id="decTaxMo" type="number" min="0" step="100" value="1000" oninput="updateAccountDecision()">
+          </div>
+          <div class="field">
+            <label for="dec401kBal">Employer 401(k) Balance ($)</label>
+            <input id="dec401kBal" type="number" min="0" step="2500" value="30000" oninput="updateAccountDecision()">
+          </div>
+        </div>
+
+        <div class="kpi-grid mt-12">
+          <div class="kpi-card">
+            <div class="kpi-label">2027 Marginal Tax Bracket</div>
+            <div class="kpi-val" id="decBracketVal">—</div>
+            <div class="kpi-sub" id="decBracketSub">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Recommended Taxable Account</div>
+            <div class="kpi-val good" id="decTaxVerdict">—</div>
+            <div class="kpi-sub" id="decTaxSub">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">401(k) BrokerageLink Gate</div>
+            <div class="kpi-val accent" id="decBLinkVerdict">—</div>
+            <div class="kpi-sub" id="decBLinkSub">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Roth IRA Contribution Route</div>
+            <div class="kpi-val" id="decRothVerdict">—</div>
+            <div class="kpi-sub" id="decRothSub">—</div>
+          </div>
+        </div>
+
+        <div class="table-wrap mt-16">
+          <table id="decTable">
+            <thead>
+              <tr>
+                <th>Taxable Account Option</th>
+                <th>Eligibility / Gate Status</th>
+                <th class="num">Blended Fee</th>
+                <th class="num">Net Nom</th>
+                <th class="num">vs. Buy &amp; Hold</th>
+                <th class="num">Est. Annual Lift</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- 1.3 Curated 15-Portfolio Directory -->
     <details class="section-card">
       <summary>
         <span class="sum-left">Curated 15-Portfolio Composition Directory <span class="sum-tag">All Benchmarks</span></span>
@@ -1425,10 +1506,10 @@ tr.acct-group-row .grp-meta {
                 <td class="wrap-cell">One-account hands-off option ($100K–$475K); 0.25% fee applies to all ETF sleeves</td>
               </tr>
               <tr>
-                <td>Buy &amp; Hold ETFs (VTI / AVUV / AVDE / AVEM)</td>
+                <td>Buy &amp; Hold ETFs (AVUS / AVUV / AVDE / AVEM)</td>
                 <td class="wrap-cell"><strong>Single combined account</strong> (Fidelity / Schwab $0 advisory fee)</td>
                 <td class="num">$1</td>
-                <td class="num">0.18% ER</td>
+                <td class="num">0.23% ER</td>
                 <td class="num">0.00% (No Auto TLH)</td>
                 <td class="wrap-cell">Best below $5K, in 0% LTCG bracket, or single-account zero-fee preference</td>
               </tr>
@@ -1491,7 +1572,7 @@ tr.acct-group-row .grp-meta {
       </summary>
       <div class="card-body">
         <p class="prose-block" style="font-size:13.5px;color:var(--text-sec);margin-top:0;">
-          If you want <strong>100% automated ETF tax-loss harvesting</strong> on your international &amp; SCV satellites (via Wealthfront AIA, 0.25%) alongside <strong>S&amp;P 500 Direct</strong> (0.09%), your exact crossover threshold is <strong>$14,300 total taxable balance</strong> (where 35% US Core = $5,000 minimum)—saving <strong>~6 bps/yr</strong> and unlocking stock-level TLH vs. 1-account WF AIA (0.43%). Because Wealthfront cannot transfer securities between AIA and S&amp;P 500 Direct, follow the zero-sell transition below so you never trigger avoidable capital gains.
+          If you want <strong>100% automated ETF tax-loss harvesting</strong> on your international &amp; SCV satellites (via Wealthfront AIA, 0.25%) alongside <strong>S&amp;P 500 Direct</strong> (0.09%), your exact crossover threshold is <strong>$14,300 total taxable balance</strong> (where 35% US Core = $5,000 minimum)—saving <strong>11 bps/yr</strong> and unlocking stock-level TLH vs. 1-account WF AIA AVUS (0.48%). Because Wealthfront cannot transfer securities between AIA and S&amp;P 500 Direct, follow the zero-sell transition below so you never trigger avoidable capital gains.
         </p>
         <div class="table-wrap">
           <table>
@@ -1508,8 +1589,8 @@ tr.acct-group-row .grp-meta {
               <tr>
                 <td><strong>Phase 1: Pre-Threshold</strong><br><span class="badge">Taxable &lt; $14,300</span></td>
                 <td><strong>1 Account:</strong> WF Automated Investing (AIA) only</td>
-                <td class="wrap-cell">35% <code>VTI</code> (↔<code>ITOT</code>) · 15% <code>AVUV</code> (↔<code>DFSV</code>) · 30% <code>AVDE</code> (↔<code>DFAI</code>) · 20% <code>AVEM</code> (↔<code>DFAE</code>)</td>
-                <td class="num">0.43%</td>
+                <td class="wrap-cell">35% <code>AVUS</code> (↔<code>DFAU</code>) · 15% <code>AVUV</code> (↔<code>DFSV</code>) · 30% <code>AVDE</code> (↔<code>DFAI</code>) · 20% <code>AVEM</code> (↔<code>DFAE</code>)</td>
+                <td class="num">0.48%</td>
                 <td class="wrap-cell">In 0% LTCG bracket (MFJ ≤$102.1K), hold at $0-fee brokerage &amp; Tax-Gain Harvest. Once ≥22% Fed, WF AIA captures automated ETF TLH until $5K cash is ready.</td>
               </tr>
               <tr class="row-highlight">
@@ -1517,7 +1598,7 @@ tr.acct-group-row .grp-meta {
                 <td><strong>2 Accounts (WF Stitch):</strong><br>1. WF S&amp;P 500 Direct<br>2. WF AIA Satellites</td>
                 <td class="wrap-cell"><strong>Acct 1 (35%):</strong> 100% S&amp;P 500 Direct (0.09%)<br><strong>Acct 2 (65%):</strong> 23.1% <code>AVUV</code> · 46.1% <code>AVDE</code> · 30.8% <code>AVEM</code></td>
                 <td class="num"><strong>0.37%</strong></td>
-                <td class="wrap-cell"><strong>Do NOT sell appreciated VTI/ITOT in Acct 2.</strong> Fund Acct 1 with <strong>$5,000 new cash</strong> (or loss-lot proceeds only). In Acct 2, lower VTI target gradually as new monthly deposits (65%) buy satellites—zero forced gains. Route 35% of monthly cash to Acct 1 on the 1st.</td>
+                <td class="wrap-cell"><strong>Do NOT sell appreciated AVUS/DFAU in Acct 2.</strong> Fund Acct 1 with <strong>$5,000 new cash</strong> (or loss-lot proceeds only). In Acct 2, lower AVUS target gradually as new monthly deposits (65%) buy satellites—zero forced gains. Route 35% of monthly cash to Acct 1 on the 1st.</td>
               </tr>
               <tr>
                 <td><strong>Phase 3: Mature / Post-Accumulation</strong><br><span class="badge amber">3–5 Yrs After Deposits Stop</span></td>
@@ -1575,8 +1656,8 @@ tr.acct-group-row .grp-meta {
               </tr>
               <tr>
                 <td>US Total Market</td>
-                <td class="mono"><strong>VTI</strong> (0.03%)</td>
-                <td class="mono"><strong>ITOT</strong> (0.03%)</td>
+                <td class="mono"><strong>AVUS</strong> (0.15%)</td>
+                <td class="mono"><strong>DFAU</strong> (0.12%)</td>
                 <td><span class="badge green">SAFE</span></td>
                 <td><span class="badge green">SAFE</span></td>
                 <td class="wrap-cell">CRSP vs S&amp;P Total Market; 0% ticker overlap with Roth-5, Roth-11, or 401(k) FSKAX.</td>
@@ -2175,26 +2256,26 @@ const PORTFOLIOS = [
     ]
   },
   {
-    id:'tax_diy', name:'Tax-DIY Buy-and-Hold Factor ETFs (No TLH)', short:'Tax Buy & Hold',
+    id:'tax_diy', name:'Tax-DIY Buy-and-Hold Avantis ETFs (No TLH)', short:'Tax Buy & Hold',
     cat:'taxable', account:'Taxable (Zero-Advisory)',
-    desc:'Zero-advisory, zero-manual-work buy-and-hold baseline (35% VTI / 15% AVUV / 30% AVDE / 20% AVEM). Models 0 bps TLH so you can measure exact net value added by Wealthfront automation.',
-    weights:{ US_LC:0.35, US_SCV:0.15, INTL_CORE:0.30, EM_CORE:0.20 },
-    fee:0.0018, tlhAlphaBase:0, locBonus:0, isTaxable:true,
+    desc:'100% Avantis zero-advisory buy-and-hold baseline (35% AVUS / 15% AVUV / 30% AVDE / 20% AVEM · 0.23% ER). Models 0 bps TLH and mild AVUS factor tilt to benchmark Wealthfront automation.',
+    weights:{ US_LC:0.2625, US_LV:0.0700, US_SCV:0.1675, INTL_CORE:0.30, EM_CORE:0.20 },
+    fee:0.0023, tlhAlphaBase:0, locBonus:0, isTaxable:true,
     holdings:[
-      { t:'VTI', n:'Vanguard Total Stock (Buy & Hold)', w:35, er:0.03, acct:'Fidelity / Schwab ($0 Fee)' },
+      { t:'AVUS', n:'Avantis US Equity (Buy & Hold · Mild Factor Core)', w:35, er:0.15, acct:'Fidelity / Schwab ($0 Fee)' },
       { t:'AVUV', n:'Avantis US Small Value (Buy & Hold)', w:15, er:0.25, acct:'Fidelity / Schwab ($0 Fee)' },
       { t:'AVDE', n:'Avantis Intl Dev Core (Buy & Hold · FTC)', w:30, er:0.23, acct:'Fidelity / Schwab ($0 Fee)' },
       { t:'AVEM', n:'Avantis EM Equity (Buy & Hold · FTC)', w:20, er:0.33, acct:'Fidelity / Schwab ($0 Fee)' }
     ]
   },
   {
-    id:'tax_usdi', name:'Tax-WF Automated Investing + TLH Pairs', short:'Tax WF Automated',
-    cat:'taxable', account:'Taxable (WF AIA)',
-    desc:'Wealthfront Automated Investing (0.25% advisory + ETF ER) with verified WF TLH pairs (VTI↔ITOT or USDI, AVUV↔DFSV, AVDE↔DFAI, AVEM↔DFAE) — 100% wash-safe vs Roth-5 & Roth-11.',
-    weights:{ US_LC:0.35, US_SCV:0.15, INTL_CORE:0.30, EM_CORE:0.20 },
-    fee:0.0043, tlhAlphaBase:0.0048, locBonus:0, isTaxable:true,
+    id:'tax_usdi', name:'Tax-WF 1-Acct AIA (100% Avantis ↔ DFA TLH)', short:'Tax WF 1-Acct AVUS',
+    cat:'taxable', account:'Taxable (1-Acct WF AIA)',
+    desc:'Single-account hands-off Wealthfront AIA (0.25% advisory + 0.23% ETF ER = 0.48%) with 4 verified Avantis ↔ Dimensional TLH pairs (AVUS↔DFAU, AVUV↔DFSV, AVDE↔DFAI, AVEM↔DFAE) — 100% wash-safe vs Roth-5 & Roth-11.',
+    weights:{ US_LC:0.2625, US_LV:0.0700, US_SCV:0.1675, INTL_CORE:0.30, EM_CORE:0.20 },
+    fee:0.0048, tlhAlphaBase:0.0032, locBonus:0, isTaxable:true,
     holdings:[
-      { t:'VTI/USDI', n:'WF US Core (VTI↔ITOT or USDI @ $100K+)', w:35, er:0.28, acct:'Wealthfront AIA' },
+      { t:'AVUS', n:'Avantis US Equity (WF Pair ↔ DFAU · 0.12% alt)', w:35, er:0.40, acct:'Wealthfront AIA' },
       { t:'AVUV', n:'Avantis US SCV (WF Pair ↔ DFSV)', w:15, er:0.50, acct:'Wealthfront AIA' },
       { t:'AVDE', n:'Avantis Intl Dev (WF Pair ↔ DFAI)', w:30, er:0.48, acct:'Wealthfront AIA' },
       { t:'AVEM', n:'Avantis EM Core (WF Pair ↔ DFAE)', w:20, er:0.58, acct:'Wealthfront AIA' }
@@ -2380,6 +2461,153 @@ function renderHeroKpis() {
   document.getElementById('kpiNetReal').textContent = `Real: ${fmtPct(hh.netReal)} (2.4% CPI)`;
   document.getElementById('kpiVol').textContent = fmtPct(hh.vol, 1);
   document.getElementById('kpiSharpe').textContent = `Sharpe: ${hh.sharpe.toFixed(2)} (Rf 4.39%)`;
+}
+
+function get2027FedBracket(filing, taxableInc) {
+  const cuts = filing === 'mfj'
+    ? [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35]]
+    : [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [658750, 0.35]];
+  for (const [cap, rate] of cuts) {
+    if (taxableInc <= cap) return rate;
+  }
+  return 0.37;
+}
+
+function updateAccountDecision() {
+  const filingEl = document.getElementById('decFiling');
+  if (!filingEl) return;
+  const filing = filingEl.value;
+  const grossInc = Math.max(0, +document.getElementById('decIncome').value || 0);
+  const preTax = Math.max(0, +document.getElementById('decPreTax').value || 0);
+  const taxBal = Math.max(0, +document.getElementById('decTaxBal').value || 0);
+  const taxMo = Math.max(0, +document.getElementById('decTaxMo').value || 0);
+  const k401Bal = Math.max(0, +document.getElementById('dec401kBal').value || 0);
+
+  const stdDed = filing === 'mfj' ? 33200 : 16600;
+  const magi = Math.max(0, grossInc - preTax);
+  const taxableInc = Math.max(0, magi - stdDed);
+  const fedOrd = get2027FedBracket(filing, taxableInc);
+  const hasNiit = magi > (filing === 'mfj' ? 250000 : 200000);
+  const effBracketForModel = hasNiit && fedOrd < 0.24 ? 0.24 : fedOrd;
+  const stcgCombined = fedOrd + 0.085 + (hasNiit ? 0.038 : 0);
+
+  document.getElementById('decBracketVal').textContent = `${Math.round(fedOrd * 100)}% Fed + 5% MA${hasNiit ? ' + NIIT' : ''}`;
+  document.getElementById('decBracketSub').textContent = `Taxable inc ${fmtDollar(taxableInc)} · STCG ${(stcgCombined * 100).toFixed(1)}%`;
+
+  // Evaluate all 4 Taxable options at the user's exact 2027 marginal bracket
+  const p2 = evaluatePortfolio(PORTFOLIOS.find(p => p.id === 'tax_wf_2acct'), effBracketForModel);
+  const pH = evaluatePortfolio(PORTFOLIOS.find(p => p.id === 'tax_hybrid'), effBracketForModel);
+  const p1 = evaluatePortfolio(PORTFOLIOS.find(p => p.id === 'tax_usdi'), effBracketForModel);
+  const p0 = evaluatePortfolio(PORTFOLIOS.find(p => p.id === 'tax_diy'), effBracketForModel);
+
+  const meets14k = taxBal >= 14300;
+  const gap14k = Math.max(0, 14300 - taxBal);
+  const mosTo14k = taxMo > 0 ? Math.ceil(gap14k / taxMo) : null;
+  const hasFlow = taxMo >= 200;
+
+  let taxVerdict = 'Tax Buy & Hold (AVUS)';
+  let taxSub = '';
+  let taxCls = 'kpi-val accent';
+  if (fedOrd <= 0.12) {
+    taxVerdict = 'Self-Directed Buy & Hold (AVUS)';
+    taxSub = '0% Fed LTCG bracket — skip advisory fees';
+  } else if (meets14k && hasFlow) {
+    taxVerdict = 'WF 2-Acct Stitch (Auto)';
+    taxSub = `${fmtBps(p2.netNom - p0.netNom)}/yr vs Buy & Hold (+${fmtDollar(taxBal * (p2.netNom - p0.netNom))}/yr)`;
+    taxCls = 'kpi-val good';
+  } else if (meets14k && !hasFlow) {
+    taxVerdict = 'WF 2-Acct Stitch (Watch Decay)';
+    taxSub = 'Eligible now, but add monthly deposits to sustain TLH';
+    taxCls = 'kpi-val good';
+  } else if (fedOrd >= 0.24 && hasFlow && taxBal >= 500) {
+    taxVerdict = 'WF 1-Acct AVUS → Stitch @ $14.3K';
+    taxSub = `${fmtBps(p1.netNom - p0.netNom)}/yr now · ${mosTo14k ? `~${mosTo14k} mo to $14.3K` : `Need ${fmtDollar(gap14k)} more`}`;
+    taxCls = 'kpi-val good';
+  } else {
+    taxVerdict = 'Buy & Hold AVUS → Stitch @ $14.3K';
+    taxSub = mosTo14k ? `~${mosTo14k} mo to $14.3K (1-Acct AVUS is only ${fmtBps(p1.netNom - p0.netNom)})` : `Need ${fmtDollar(gap14k)} more for S&P 500 Direct`;
+  }
+  const tvEl = document.getElementById('decTaxVerdict');
+  tvEl.textContent = taxVerdict;
+  tvEl.className = taxCls;
+  document.getElementById('decTaxSub').textContent = taxSub;
+
+  // 401(k) BrokerageLink Gate ($25K)
+  const bLinkEl = document.getElementById('decBLinkVerdict');
+  if (k401Bal >= 25000) {
+    const effFeePct = (100 / k401Bal) * 100;
+    bLinkEl.textContent = 'OPEN BrokerageLink';
+    bLinkEl.className = 'kpi-val good';
+    document.getElementById('decBLinkSub').textContent = `Mirror Roth-5 · $100/yr = ${effFeePct.toFixed(2)}% drag`;
+  } else {
+    bLinkEl.textContent = 'Stay in Core 401k-A';
+    bLinkEl.className = 'kpi-val accent';
+    document.getElementById('decBLinkSub').textContent = `Need ${fmtDollar(25000 - k401Bal)} more to clear $25K gate`;
+  }
+
+  // Roth IRA Route (2027 MAGI phaseouts: Single $158K-$173K, MFJ $250K-$260K)
+  const rStart = filing === 'mfj' ? 250000 : 158000;
+  const rEnd = filing === 'mfj' ? 260000 : 173000;
+  const rothEl = document.getElementById('decRothVerdict');
+  if (magi < rStart) {
+    rothEl.textContent = 'Direct Roth IRA ($7,500)';
+    rothEl.className = 'kpi-val good';
+    document.getElementById('decRothSub').textContent = `MAGI ${fmtDollar(magi)} < ${fmtDollar(rStart)} limit`;
+  } else if (magi < rEnd) {
+    rothEl.textContent = 'Phaseout — Use Backdoor';
+    rothEl.className = 'kpi-val accent';
+    document.getElementById('decRothSub').textContent = `MAGI inside ${fmtDollar(rStart)}–${fmtDollar(rEnd)} phaseout`;
+  } else {
+    rothEl.textContent = 'Backdoor Roth Required';
+    rothEl.className = 'kpi-val accent';
+    document.getElementById('decRothSub').textContent = `MAGI ${fmtDollar(magi)} ≥ ${fmtDollar(rEnd)} (keep Trad IRA $0)`;
+  }
+
+  // Comparison table rows
+  const opts = [
+    {
+      p: p2,
+      status: fedOrd <= 0.12
+        ? '<span class="badge amber">Wait: &lt;22% Fed</span>'
+        : (meets14k ? '<span class="badge green">READY (Recommended)</span>' : `<span class="badge">Need ${fmtDollar(gap14k)} for $14.3K</span>`),
+      highlight: fedOrd >= 0.22 && meets14k
+    },
+    {
+      p: p1,
+      status: fedOrd <= 0.12
+        ? '<span class="badge amber">Wait: &lt;22% Fed</span>'
+        : (fedOrd >= 0.24 ? '<span class="badge green">READY (1-Acct Option)</span>' : '<span class="badge">Break-even @ 22% Fed</span>'),
+      highlight: fedOrd >= 0.24 && !meets14k
+    },
+    {
+      p: pH,
+      status: fedOrd <= 0.12
+        ? '<span class="badge amber">Wait: &lt;22% Fed</span>'
+        : (meets14k ? '<span class="badge blue">READY (Low-Fee Core TLH)</span>' : `<span class="badge">Need ${fmtDollar(gap14k)} for $14.3K</span>`),
+      highlight: false
+    },
+    {
+      p: p0,
+      status: '<span class="badge">Always Open ($0 Fee Baseline)</span>',
+      highlight: fedOrd <= 0.12 || (!meets14k && fedOrd < 0.24)
+    }
+  ];
+
+  const tbody = document.querySelector('#decTable tbody');
+  tbody.innerHTML = opts.map(o => {
+    const diff = o.p.netNom - p0.netNom;
+    const lift = taxBal * diff;
+    return `
+      <tr class="${o.highlight ? 'row-highlight' : ''}">
+        <td><strong>${o.p.short}</strong></td>
+        <td>${o.status}</td>
+        <td class="num">${fmtPct(o.p.fee)}</td>
+        <td class="num"><strong>${fmtPct(o.p.netNom)}</strong></td>
+        <td class="num">${o.p.id === 'tax_diy' ? 'Baseline' : fmtBps(diff) + '/yr'}</td>
+        <td class="num">${o.p.id === 'tax_diy' ? '—' : (lift >= 0 ? '+' : '') + fmtDollar(lift) + '/yr'}</td>
+      </tr>
+    `;
+  }).join('');
 }
 
 function renderPortCards(cat = 'all') {
@@ -2818,9 +3046,9 @@ function updateDICalc() {
   let verdictSub = 'Positive net after-tax alpha';
   if (!meetsMin) {
     verdict = 'WAIT (< $5K Min)';
-    verdictSub = 'Accumulate in VTI until $5,000';
+    verdictSub = 'Accumulate in AVUS until $5,000';
   } else if (fedOrd <= 0.12 || adv <= 0) {
-    verdict = 'HOLD / USE VTI';
+    verdict = 'HOLD / USE AVUS';
     verdictSub = '0% LTCG or fee outweighs TLH';
   }
 
@@ -3207,7 +3435,7 @@ function updateAllocator() {
   const diEl = document.getElementById('allocDIGate');
   const annualSp = spDirectOrder * mult;
   if (spDirectOrder === 0) {
-    diEl.textContent = isSingle ? 'N/A (No DI Sleeve)' : 'Using VTI (< $5K DI)';
+    diEl.textContent = isSingle ? 'N/A (No DI Sleeve)' : 'Using AVUS (< $5K DI)';
     diEl.className = 'kpi-val';
   } else if (spDirectOrder >= 5000) {
     diEl.textContent = `READY (${fmtDollar(spDirectOrder)})`;
@@ -3217,7 +3445,7 @@ function updateAllocator() {
     diEl.textContent = `READY in ~${mos} mo`;
     diEl.className = 'kpi-val good';
   } else {
-    diEl.textContent = 'Build to $5K in VTI';
+    diEl.textContent = 'Build to $5K in AVUS';
     diEl.className = 'kpi-val accent';
   }
 }
@@ -3278,7 +3506,7 @@ let activeTabId = 'band-blueprint';
 
 function renderTabContent(tabId) {
   if (tabId === 'band-blueprint') {
-    // Blueprint cards and curated directory are static/pre-rendered
+    updateAccountDecision();
   } else if (tabId === 'band-quant') {
     renderQuantBand();
     runMonteCarlo();
